@@ -51,19 +51,14 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-y:scroll;scro
 ::-webkit-scrollbar-thumb:hover{background:var(--btn-grad-h)}
 
 :root{
-  /* Colors */
   --bg:#131416; --bg-soft:#1B1D21; --bg-deep:#0A0B0C; --card:#1E2024; --card-hover:#26292E;
   --ink:#F2F4F7; --ink-soft:#9BA1A8; --ink-faint:#646A72;
   --line:#2C3035; --line-strong:#40454A; --silver:#8F969D;
   --accent:#B88A44; --accent-deep:#D5A863;
   --btn-grad:linear-gradient(135deg,#D5A863 0%,#B88A44 100%);
   --btn-grad-h:linear-gradient(135deg,#E1BA79 0%,#C69C4F 100%);
-  
-  /* Fonts */
   --ff-serif:'Cormorant Garamond',serif;
   --ff-sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
-  
-  /* Layout & Anim */
   --pad:16px;
   --trans:all .4s cubic-bezier(.2,.8,.3,1);
   --blur:blur(12px);
@@ -73,7 +68,6 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-y:scroll;scro
 @media(min-width:640px){:root{--pad:24px}}
 @media(min-width:1024px){:root{--pad:40px}}
 
-/* Light Theme (Grey background, gold accents) */
 .theme-light{
   --bg:#E8E9EB; --bg-soft:#E8E9EB; --bg-deep:#DDDFE2;
   --card:#F3F4F5; --card-hover:#F8F9FA;
@@ -95,7 +89,7 @@ button{font-family:inherit;cursor:pointer}
 @media(min-width:1600px){.container{max-width:1800px}}
 .wv{height:30px;line-height:0;display:block;margin:-1px 0;pointer-events:none;position:relative;z-index:1;overflow:hidden}
 .wv svg{width:100%;height:100%;display:block}
-.wv--dark{background:var(--bg);color:var(--bg-light, #E8E9EB)} /* Fallback */
+.wv--dark{background:var(--bg);color:var(--bg-light, #E8E9EB)}
 .wv--light{background:var(--bg-light, #E8E9EB);color:var(--bg)}
 @media(min-width:640px){.wv{height:40px}}
 @media(min-width:900px){.wv{height:50px}}
@@ -134,7 +128,7 @@ body.menu-open header,body.menu-open header.scrolled{z-index:120;background:tran
 .nav-actions{display:flex;align-items:center;gap:10px}
 .logo{font-family:var(--ff-sans);font-size:20px;letter-spacing:.18em;font-weight:500;color:#F2F4F7;text-decoration:none;line-height:1;text-transform:uppercase}
 @media(min-width:900px){.logo{font-size:24px}}
-.nav-links{display:none;gap:38px}
+.nav-links{display:none;gap:28px}
 .nav-links a{color:#9BA1A8;text-decoration:none;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:400;transition:color .3s;position:relative}
 .nav-links a::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--trans)}
 .nav-links a:hover{color:var(--accent-deep)}
@@ -171,6 +165,7 @@ body.menu-open header,body.menu-open header.scrolled{z-index:120;background:tran
 .mobile-menu.open .mobile-menu-nav a:nth-child(4){transition-delay:.34s}
 .mobile-menu.open .mobile-menu-nav a:nth-child(5){transition-delay:.42s}
 .mobile-menu.open .mobile-menu-nav a:nth-child(6){transition-delay:.5s}
+.mobile-menu.open .mobile-menu-nav a:nth-child(7){transition-delay:.58s}
 .mobile-menu-nav a .num{font-family:var(--ff-sans);font-size:11px;letter-spacing:.2em;color:var(--accent);font-weight:500}
 .mobile-menu-footer{margin-top:auto;padding-top:32px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:24px;opacity:0;transform:translateY(20px);transition:var(--trans);transition-delay:.42s}
 .mobile-menu.open .mobile-menu-footer{opacity:1;transform:translateY(0)}
@@ -425,6 +420,7 @@ footer .logo{color:var(--ink);margin-bottom:16px;display:block;letter-spacing:.1
 @media(min-width:900px){.footer-col h4{margin-bottom:20px}}
 .footer-col a,.footer-col p{display:block;color:var(--ink-soft);text-decoration:none;line-height:1.9;transition:color .3s;font-size:14px}
 .footer-col a:hover{color:var(--accent-deep)}
+.footer-nav-links{margin-top:14px}
 .footer-bottom{padding-top:24px;display:flex;flex-direction:column;gap:12px;font-size:11px;color:var(--ink-faint);letter-spacing:.04em;line-height:1.6}
 .footer-bottom a{color:var(--ink-faint);text-decoration:none;transition:color .3s}
 .footer-bottom a:hover{color:var(--accent-deep)}
@@ -517,11 +513,12 @@ footer .logo{color:var(--ink);margin-bottom:16px;display:block;letter-spacing:.1
   <div class="mobile-menu-inner">
     <nav class="mobile-menu-nav">
       <a href="#philosophy"><span class="num">01</span>О студии</a>
-      <a href="#promos"><span class="num">02</span>Акции</a>
-      <a href="#services"><span class="num">03</span>Услуги и цены</a>
-      <a href="#process"><span class="num">04</span>Как мы работаем</a>
-      <a href="#reviews"><span class="num">05</span>Отзывы</a>
-      <a href="/blog/"><span class="num">06</span>Блог</a>
+      <a href="about.html"><span class="num">02</span>О нас</a>
+      <a href="#promos"><span class="num">03</span>Акции</a>
+      <a href="#services"><span class="num">04</span>Услуги и цены</a>
+      <a href="#process"><span class="num">05</span>Как мы работаем</a>
+      <a href="#reviews"><span class="num">06</span>Отзывы</a>
+      <a href="/blog/"><span class="num">07</span>Блог</a>
     </nav>
     <div class="mobile-menu-footer">
       <div class="contact-line">
@@ -538,6 +535,7 @@ footer .logo{color:var(--ink);margin-bottom:16px;display:block;letter-spacing:.1
     <a href="#" class="logo" aria-label="СКУЛЬПТОР">СКУЛЬПТОР</a>
     <nav class="nav-links" aria-label="Основная навигация">
       <a href="#philosophy">О студии</a>
+      <a href="about.html">О нас</a>
       <a href="#promos">Акции</a>
       <a href="#services">Услуги</a>
       <a href="#process">Как мы работаем</a>
@@ -939,7 +937,15 @@ footer .logo{color:var(--ink);margin-bottom:16px;display:block;letter-spacing:.1
 <footer>
   <div class="container">
     <div class="footer-grid">
-      <div class="footer-col"><div class="logo">СКУЛЬПТОР</div><p>Студия красоты и массажа в Рыбацком с индивидуальным подходом к каждому гостю.</p></div>
+      <div class="footer-col">
+        <div class="logo">СКУЛЬПТОР</div>
+        <p>Студия красоты и массажа в Рыбацком с индивидуальным подходом к каждому гостю.</p>
+        <nav class="footer-nav-links" aria-label="Навигация в подвале">
+          <a href="about.html">О нас</a>
+          <a href="#services">Услуги и цены</a>
+          <a href="#reviews">Отзывы</a>
+        </nav>
+      </div>
       <div class="footer-col"><h4>Контакты</h4><a href="tel:+79934819004">+7 993 481 9004</a><a href="mailto:hello@sculptorspb.ru">rabota-work2022@yandex.ru</a><p>Советский проспект 43к1</p><p>Рыбацкое, Санкт-Петербург</p></div>
       <div class="footer-col"><h4>Часы работы</h4><p>Пн — Пт: 10:00 — 21:00</p><p>Сб — Вс: 11:00 — 20:00</p></div>
       <div class="footer-col"><h4>Соцсети</h4><a href="https://vk.com/sculptorspb">ВКонтакте</a><a href="https://t.me/sculptorspb">Telegram</a><a href="#">WhatsApp</a></div>
@@ -990,368 +996,387 @@ footer .logo{color:var(--ink);margin-bottom:16px;display:block;letter-spacing:.1
   <p><strong>Мы используем cookie</strong>Чтобы сайт работал корректно, а карта и отзывы загружались, мы используем cookie-файлы. Подробнее — в <a href="privacy.html">политике конфиденциальности</a>.</p>
   <div class="cookie-actions">
     <button type="button" id="cookieDecline">Только необходимые</button>
-    <button type="button" id="cookieAccept" class="primary">Принять</button>
+    <button type="button" id="cookieAccept" class="primary">Принять все</button>
   </div>
 </div>
 
 <script>
-(function() {
+(function(){
   'use strict';
 
-  // --- DOM Caching ---
-  const doc = document;
-  const $ = (s, c = doc) => c.querySelector(s);
-  const $$ = (s, c = doc) => Array.from(c.querySelectorAll(s));
-
-  const header = $('#header');
-  const stickyCta = $('#stickyCta');
-  const heroSection = $('.hero');
-  const burger = $('#burger');
-  const mobileMenu = $('#mobileMenu');
-  const cookieBanner = $('#cookieBanner');
-  
-  // Modal elements
-  const serviceModal = $('#serviceModal');
-  const modalTitle = $('#modalTitle');
-  const modalPrices = $('#modalPrices');
-  const proceduresOverlay = $('#proceduresOverlay');
-  
-  // --- Data ---
-  const servicesData = {
-    lpg: { title: 'LPG массаж', items: [['LPG тела (35–40 мин)', '2 000 ₽'], ['LPG тела · 1 зона (25 мин)', '1 300 ₽'], ['LPG лица (35–40 мин)', '1 700 ₽']] },
-    rf: { title: 'RF-лифтинг лица', items: [['RF-лифтинг лица (40 мин)', '2 000 ₽']] },
-    care: { title: 'Массаж и уход', items: [['Расслабляющий массаж + микротоковая терапия лица (40 мин)', '2 000 ₽'], ['Массаж ШВЗ (30 мин)', '1 700 ₽']] },
-    laser: { title: 'Лазерная эпиляция', items: [
-      ['Подмышки (девушки)', '600 ₽'], ['Ягодицы (девушки)', '1 000 ₽'], ['Голени + колени (девушки)', '1 300 ₽'], ['Ноги полностью (девушки)', '2 100 ₽'], 
-      ['Поясница (большая зона)', '600 ₽'], ['Поясница (малая зона)', '400 ₽'], ['Руки полностью (девушки)', '1 000 ₽'], ['Руки до локтя (девушки)', '700 ₽'], 
-      ['Живот (белая линия)', '500 ₽'], ['Живот полностью (девушки)', '1 000 ₽'], ['Спина полностью (девушки)', '1 000 ₽'], ['Спина (лопатки) (девушки)', '500 ₽'], 
-      ['Подмышки (парни)', '600 ₽'], ['Ягодицы (парни)', '1 300 ₽'], ['Голени + колени (парни)', '1 300 ₽'], ['Ноги полностью (парни)', '2 100 ₽'], 
-      ['Руки полностью (парни)', '1 200 ₽'], ['Руки до локтя (парни)', '900 ₽'], ['Живот (белая линия) (парни)', '700 ₽'], ['Живот полностью (парни)', '1 200 ₽'], 
-      ['Спина полностью (парни)', '1 500 ₽'], ['Спина (лопатки) (парни)', '700 ₽'], ['Верхняя губа / подбородок / межбровье', '400 ₽'], ['Шея / щёки / бакенбарды', '500 ₽'], ['Всё лицо полностью', '1 200 ₽']
-    ]},
-    lashes: { title: 'Ламинирование ресниц', items: [['Ламинирование', '1 500 ₽'], ['Ламинирование + ботокс', '1 800 ₽'], ['Ламинирование + окрашивание', '1 900 ₽'], ['Комплекс: ламинирование + ботокс + окрашивание', '2 200 ₽']] },
-    hairWomen: { title: 'Женский зал', items: [
-      ['Стрижка · короткий волос', '1 000 ₽'], ['Стрижка · средний волос', '1 200–1 500 ₽'], ['Стрижка · длинный волос', '2 000–2 500 ₽'], ['Ровный срез', '1 000 ₽'], ['Чёлка', '500 ₽'],
-      ['Окрашивание корней · короткий волос', '1 500 ₽'], ['Окрашивание корней · средний волос', '2 000 ₽'], ['Окрашивание корней · длинный волос', '2 500 ₽'],
-      ['Мелирование · короткие', '2 000 ₽'], ['Мелирование · средние', '3 000 ₽'], ['Мелирование · длинные', '6 000 ₽'],
-      ['Биозавивка', 'от 3 000 ₽'], ['Кератин, ботокс', 'от 3 500 ₽'], ['Наращивание волос (за капсулу)', '45 ₽']
-    ]},
-    hairMen: { title: 'Мужской зал', items: [['Стрижка насадками', '500–600 ₽'], ['Модельная стрижка', '1 000 ₽'], ['Оформление бороды', '1 500 ₽'], ['Детская стрижка · 1–6 лет', '500 ₽'], ['Детская стрижка · 6–12 лет', '700 ₽']] },
-    hairExtensions: { title: 'Наращивание волос', items: [['Наращивание · за 1 капсулу', '45 ₽'], ['Наращивание · от', '900 ₽'], ['Кератин / ботокс · от', '3 500 ₽']] },
-    combo: { title: 'Акции и абонементы', items: [['Комбо 1 · подмышки + голени', '1 600 ₽'], ['Комбо 2 · подмышки + голени + 2 малые зоны', '2 000 ₽'], ['Комбо 3 · ноги полностью + подмышки + бикини total', '3 700 ₽'], ['LPG · абонемент 5 процедур', '8 000 ₽'], ['LPG · абонемент 10 процедур', '15 000 ₽']] }
-  };
-
-  // --- Init Backgrounds ---
-  $$('[data-bg]').forEach(el => {
-    el.style.backgroundImage = `url("${el.getAttribute('data-bg')}")`;
-  });
-
-  // --- Scroll & Sticky ---
-  function onScroll() {
-    const y = window.pageYOffset || doc.documentElement.scrollTop;
-    if (header) header.classList.toggle('scrolled', y > 24);
-    if (stickyCta && heroSection) {
-      const trigger = heroSection.offsetHeight - 140;
-      stickyCta.classList.toggle('show', y > trigger && !doc.body.classList.contains('menu-open'));
-    }
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
+  /* ---------- Header scroll ---------- */
+  var header=document.getElementById('header');
+  function onScroll(){ if(header) header.classList.toggle('scrolled', window.scrollY>20); }
+  window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
 
-  // --- Mobile Menu ---
-  function setMenu(open) {
-    if (!burger || !mobileMenu) return;
-    burger.classList.toggle('active', open);
-    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    mobileMenu.classList.toggle('open', open);
-    doc.body.classList.toggle('menu-open', open);
-    if (!open) onScroll();
+  /* ---------- Burger / mobile menu ---------- */
+  var burger=document.getElementById('burger');
+  var mobileMenu=document.getElementById('mobileMenu');
+  function closeMenu(){
+    if(!mobileMenu) return;
+    mobileMenu.classList.remove('open');
+    burger && burger.classList.remove('active');
+    burger && burger.setAttribute('aria-expanded','false');
+    document.body.classList.remove('menu-open');
   }
-  if (burger) burger.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
-  $$('#mobileMenu a, #mobileMenu [data-close-menu]').forEach(a => a.addEventListener('click', () => setMenu(false)));
-
-  // --- Reveal Animations ---
-  const reveals = $$('.reveal');
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(en => {
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    reveals.forEach(el => io.observe(el));
-  } else {
-    reveals.forEach(el => el.classList.add('in'));
+  if(burger && mobileMenu){
+    burger.addEventListener('click', function(){
+      var open = mobileMenu.classList.toggle('open');
+      burger.classList.toggle('active', open);
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.classList.toggle('menu-open', open);
+    });
+    mobileMenu.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', closeMenu);
+    });
   }
 
-  // --- Service Filters ---
-  const filterChips = $$('.chip[data-filter]');
-  filterChips.forEach(chip => {
-    chip.addEventListener('click', () => {
-      filterChips.forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
-      const f = chip.getAttribute('data-filter');
-      $$('.service-card').forEach(card => {
-        const show = (f === 'all') || (card.getAttribute('data-cat') === f);
-        card.style.display = show ? '' : 'none';
-      });
+  /* ---------- Services data for modal ---------- */
+  var SERVICES = {
+    lpg:{title:'LPG массаж и аппаратные методики', prices:[
+      ['LPG тела · 35–40 мин','2 000 ₽'],
+      ['LPG тела · 1 зона · 25 мин','1 300 ₽'],
+      ['LPG лица · 35–40 мин','1 700 ₽'],
+      ['RF-лифтинг лица · 40 мин','2 000 ₽'],
+      ['Массаж + микротоки · 40 мин','2 000 ₽'],
+      ['Массаж ШВЗ · 30 мин','1 700 ₽'],
+      ['Абонемент 5 процедур','8 000 ₽'],
+      ['Абонемент 10 процедур','15 000 ₽']
+    ]},
+    laser:{title:'Лазерная эпиляция', prices:[
+      ['Подмышки','600 ₽'],
+      ['Голени + колени','1 300 ₽'],
+      ['Ноги полностью','2 100 ₽'],
+      ['Руки полностью','1 000–1 200 ₽'],
+      ['Живот','500–1 200 ₽'],
+      ['Спина полностью','1 000–1 500 ₽'],
+      ['Лицо: губа / подбородок','400 ₽'],
+      ['Комбо: подмышки + голени','1 600 ₽']
+    ]},
+    lashes:{title:'Ламинирование ресниц', prices:[
+      ['Ламинирование','1 500 ₽'],
+      ['Ламинирование + ботокс','1 800 ₽'],
+      ['Ламинирование + окрашивание','1 900 ₽'],
+      ['Комплекс: ламинирование + ботокс + окрашивание','2 200 ₽']
+    ]},
+    rf:{title:'RF-лифтинг лица', prices:[
+      ['RF-лифтинг лица · 40 мин','2 000 ₽']
+    ]},
+    care:{title:'Массаж и уход', prices:[
+      ['Расслабляющий массаж + микротоки','2 000 ₽'],
+      ['Массаж ШВЗ · 30 мин','1 700 ₽'],
+      ['LPG лица · 35–40 мин','1 700 ₽']
+    ]},
+    hairWomen:{title:'Женский зал', prices:[
+      ['Стрижка · короткий волос','1 000 ₽'],
+      ['Стрижка · средний волос','1 200–1 500 ₽'],
+      ['Стрижка · длинный волос','2 000–2 500 ₽'],
+      ['Окрашивание корней','1 500–2 500 ₽'],
+      ['Мелирование','2 000–6 000 ₽'],
+      ['Кератин, ботокс','от 3 500 ₽'],
+      ['Наращивание волос','45 ₽ / капсула']
+    ]},
+    hairMen:{title:'Мужской зал и дети', prices:[
+      ['Стрижка насадками','500–600 ₽'],
+      ['Модельная стрижка','1 000 ₽'],
+      ['Оформление бороды','1 500 ₽'],
+      ['Детская · 1–6 лет','500 ₽'],
+      ['Детская · 6–12 лет','700 ₽']
+    ]},
+    hairExtensions:{title:'Наращивание волос', prices:[
+      ['Наращивание волос','45 ₽ / капсула'],
+      ['Укладка после наращивания','от 900 ₽']
+    ]},
+    combo:{title:'Акции и абонементы', prices:[
+      ['Комбо 1: подмышки + голени','1 600 ₽'],
+      ['Комбо 2: + 2 малые зоны','2 000 ₽'],
+      ['Комбо 3: ноги + подмышки + бикини','3 700 ₽'],
+      ['LPG · 5 процедур','8 000 ₽'],
+      ['LPG · 10 процедур','15 000 ₽']
+    ]}
+  };
+
+  /* ---------- Modal ---------- */
+  var serviceModal=document.getElementById('serviceModal');
+  var modalTitle=document.getElementById('modalTitle');
+  var modalPrices=document.getElementById('modalPrices');
+  var modalClose=document.getElementById('modalClose');
+  function openService(key){
+    var data = SERVICES[key];
+    if(!data || !serviceModal) return;
+    modalTitle.textContent = data.title;
+    modalPrices.innerHTML = data.prices.map(function(p){
+      return '<li><span>'+p[0]+'</span><strong>'+p[1]+'</strong></li>';
+    }).join('');
+    serviceModal.classList.add('open');
+    serviceModal.setAttribute('aria-hidden','false');
+    document.body.classList.add('no-scroll');
+  }
+  function closeService(){
+    if(!serviceModal) return;
+    serviceModal.classList.remove('open');
+    serviceModal.setAttribute('aria-hidden','true');
+    document.body.classList.remove('no-scroll');
+  }
+  if(modalClose) modalClose.addEventListener('click', closeService);
+  if(serviceModal) serviceModal.addEventListener('click', function(e){ if(e.target===serviceModal) closeService(); });
+
+  /* ---------- Procedures overlay ---------- */
+  var proceduresBtn=document.getElementById('proceduresBtn');
+  var proceduresOverlay=document.getElementById('proceduresOverlay');
+  var proceduresClose=document.getElementById('proceduresClose');
+  function openProcedures(){
+    if(!proceduresOverlay) return;
+    proceduresOverlay.classList.add('open');
+    proceduresOverlay.setAttribute('aria-hidden','false');
+    document.body.classList.add('no-scroll');
+  }
+  function closeProcedures(){
+    if(!proceduresOverlay) return;
+    proceduresOverlay.classList.remove('open');
+    proceduresOverlay.setAttribute('aria-hidden','true');
+    document.body.classList.remove('no-scroll');
+  }
+  if(proceduresBtn) proceduresBtn.addEventListener('click', openProcedures);
+  if(proceduresClose) proceduresClose.addEventListener('click', closeProcedures);
+  if(proceduresOverlay) proceduresOverlay.addEventListener('click', function(e){ if(e.target===proceduresOverlay) closeProcedures(); });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){ closeService(); closeProcedures(); closeMenu(); }
+  });
+
+  /* service triggers */
+  document.querySelectorAll('[data-service]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var key = el.getAttribute('data-service');
+      closeProcedures();
+      openService(key);
     });
   });
 
-  // --- Promo Slider ---
-  (function initPromo() {
-    const stage = $('#promoStage');
-    if (!stage) return;
-    const slides = $$('.promo-slide', stage);
-    const N = slides.length;
-    if (!N) return;
-
-    const dotsWrap = $('#promoDots');
-    const curEl = $('#promoCounterCur');
-    const totalEl = $('#promoCounterTotal');
-    let index = 0, dragging = false, startX = 0, dx = 0, moved = false, pointerId = null;
-
-    if (totalEl) totalEl.textContent = String(N).padStart(2, '0');
-
-    // Create Dots
-    slides.forEach((_, i) => {
-      const b = doc.createElement('button');
-      b.type = 'button'; b.className = 'promo-dot';
-      b.setAttribute('aria-label', `Слайд ${i + 1}`);
-      b.addEventListener('click', () => go(i));
-      dotsWrap.appendChild(b);
-    });
-    const dots = $$('.promo-dot', dotsWrap);
-
-    const norm = d => { if (d > N / 2) d -= N; if (d < -N / 2) d += N; return d; };
-
-    function render() {
-      slides.forEach((s, i) => {
-        const d = norm(i - index);
-        s.classList.toggle('is-active', d === 0);
-        s.classList.toggle('is-adj', Math.abs(d) === 1);
-        s.classList.toggle('is-far', Math.abs(d) > 1);
-
-        if (d === 0) {
-          s.style.setProperty('--tx', '0%'); s.style.setProperty('--s', '1'); s.style.setProperty('--o', '1'); s.style.setProperty('--z', '10');
-        } else if (Math.abs(d) === 1) {
-          s.style.setProperty('--tx', d < 0 ? 'calc(var(--tx-adj) * -1)' : 'var(--tx-adj)');
-          s.style.setProperty('--s', 'var(--scale-adj)'); s.style.setProperty('--o', 'var(--op-adj)'); s.style.setProperty('--z', '5');
-        } else {
-          s.style.setProperty('--tx', d < 0 ? 'calc(var(--tx-far) * -1)' : 'var(--tx-far)');
-          s.style.setProperty('--s', 'var(--scale-far)'); s.style.setProperty('--o', '0'); s.style.setProperty('--z', '1');
-        }
-        s.style.setProperty('--drag', '0px');
+  /* ---------- Promo slider ---------- */
+  var stage=document.getElementById('promoStage');
+  var dotsWrap=document.getElementById('promoDots');
+  var counterCur=document.getElementById('promoCounterCur');
+  var counterTotal=document.getElementById('promoCounterTotal');
+  if(stage){
+    var slides = Array.prototype.slice.call(stage.querySelectorAll('.promo-slide'));
+    var total = slides.length;
+    var current = 0;
+    var dots = [];
+    if(counterTotal) counterTotal.textContent = String(total).padStart(2,'0');
+    if(dotsWrap){
+      slides.forEach(function(_,i){
+        var b=document.createElement('button');
+        b.type='button';
+        b.className='promo-dot'+(i===0?' active':'');
+        b.setAttribute('aria-label','Слайд '+(i+1));
+        b.addEventListener('click', function(){ go(i); });
+        dotsWrap.appendChild(b);
+        dots.push(b);
       });
-      dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
-      if (curEl) curEl.textContent = String(index + 1).padStart(2, '0');
     }
-
-    function go(i) {
-      index = ((i % N) + N) % N;
-      stage.classList.remove('is-dragging');
-      render();
+    function mod(n,m){ return ((n%m)+m)%m; }
+    function render(dragPx){
+      slides.forEach(function(slide,i){
+        var offset = i - current;
+        // wrap for circular feel
+        if(offset > total/2) offset -= total;
+        if(offset < -total/2) offset += total;
+        var abs = Math.abs(offset);
+        var s, tx, o, z;
+        slide.classList.remove('is-active','is-adj','is-far');
+        if(abs===0){ s=1; tx=0; o=1; z=10; slide.classList.add('is-active'); }
+        else if(abs===1){ s=.78; tx=(offset>0?1:-1)*96; o=.55; z=5; slide.classList.add('is-adj'); }
+        else { s=.6; tx=(offset>0?1:-1)*200; o=0; z=1; slide.classList.add('is-far'); }
+        slide.style.setProperty('--s', s);
+        slide.style.setProperty('--tx', tx + '%');
+        slide.style.setProperty('--o', o);
+        slide.style.setProperty('--z', z);
+        if(typeof dragPx === 'number' && abs===0){
+          slide.style.setProperty('--drag', dragPx + 'px');
+        } else {
+          slide.style.setProperty('--drag','0px');
+        }
+      });
+      dots.forEach(function(d,i){ d.classList.toggle('active', i===current); });
+      if(counterCur) counterCur.textContent = String(current+1).padStart(2,'0');
     }
-    render();
+    function go(i){ current = mod(i,total); render(); }
+    function next(){ go(current+1); }
+    function prev(){ go(current-1); }
 
-    // Pointer Events
-    stage.addEventListener('pointerdown', e => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      dragging = true; moved = false; startX = e.clientX; dx = 0; pointerId = e.pointerId;
+    var prevBtn=document.querySelector('.promo-prev');
+    var nextBtn=document.querySelector('.promo-next');
+    if(prevBtn) prevBtn.addEventListener('click', prev);
+    if(nextBtn) nextBtn.addEventListener('click', next);
+
+    stage.addEventListener('keydown', function(e){
+      if(e.key==='ArrowRight'){ e.preventDefault(); next(); }
+      if(e.key==='ArrowLeft'){ e.preventDefault(); prev(); }
+    });
+
+    // drag / swipe
+    var dragging=false, startX=0, dx=0;
+    stage.addEventListener('pointerdown', function(e){
+      dragging=true; startX=e.clientX; dx=0;
       stage.classList.add('is-dragging');
-      try { stage.setPointerCapture(pointerId); } catch (err) {}
+      stage.setPointerCapture && stage.setPointerCapture(e.pointerId);
     });
-    stage.addEventListener('pointermove', e => {
-      if (!dragging) return;
+    stage.addEventListener('pointermove', function(e){
+      if(!dragging) return;
       dx = e.clientX - startX;
-      if (Math.abs(dx) > 6) moved = true;
-      slides.forEach(s => s.style.setProperty('--drag', `${dx}px`));
+      render(dx);
     });
-    const endDrag = () => {
-      if (!dragging) return;
-      dragging = false;
+    function endDrag(){
+      if(!dragging) return;
+      dragging=false;
       stage.classList.remove('is-dragging');
-      const w = stage.clientWidth || 1, threshold = Math.min(90, w * 0.12);
-      if (Math.abs(dx) > threshold) index = ((index + (dx < 0 ? 1 : -1)) % N + N) % N;
-      render(); dx = 0;
-      try { if (pointerId != null) stage.releasePointerCapture(pointerId); } catch (err) {}
-      pointerId = null;
-    };
+      var threshold = Math.min(120, stage.offsetWidth*0.12);
+      if(dx > threshold) prev();
+      else if(dx < -threshold) next();
+      else render();
+      dx=0;
+    }
     stage.addEventListener('pointerup', endDrag);
     stage.addEventListener('pointercancel', endDrag);
-    stage.addEventListener('lostpointercapture', endDrag);
+    stage.addEventListener('pointerleave', function(){ if(dragging) endDrag(); });
 
-    slides.forEach((s, i) => {
-      s.addEventListener('click', () => {
-        if (moved) { moved = false; return; }
-        if (i !== index) go(i);
+    render();
+  }
+
+  /* ---------- Filters ---------- */
+  var chips = document.querySelectorAll('.filters .chip');
+  var cards = document.querySelectorAll('.services-grid .service-card');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var f = chip.getAttribute('data-filter');
+      cards.forEach(function(card){
+        var cat = card.getAttribute('data-cat');
+        card.style.display = (f==='all' || cat===f) ? '' : 'none';
       });
     });
+  });
 
-    stage.addEventListener('keydown', e => {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
+  /* ---------- Before/After sliders ---------- */
+  document.querySelectorAll('.ba-wrap').forEach(function(wrap){
+    var after = wrap.querySelector('.ba-after');
+    var handle = wrap.querySelector('.ba-handle');
+    var beforeEl = wrap.querySelector('.ba-before');
+    if(!after || !handle || !beforeEl) return;
+    // lazily apply backgrounds from data-bg
+    [beforeEl, after].forEach(function(el){
+      var bg = el.getAttribute('data-bg');
+      if(bg) el.style.backgroundImage = 'url("'+bg+'")';
     });
-
-    const prevBtn = $('.promo-prev'), nextBtn = $('.promo-next');
-    if (prevBtn) prevBtn.addEventListener('click', () => go(index - 1));
-    if (nextBtn) nextBtn.addEventListener('click', () => go(index + 1));
-  })();
-
-  // --- Modals Logic ---
-  let lastFocused = null;
-
-  function openOverlay(el) {
-    if (!el) return;
-    lastFocused = doc.activeElement;
-    el.classList.add('open');
-    el.setAttribute('aria-hidden', 'false');
-    doc.body.classList.add('no-scroll');
-    const btn = el.querySelector('.modal-close, .procedures-close');
-    if (btn) setTimeout(() => { try { btn.focus({ preventScroll: true }); } catch (e) {} }, 80);
-  }
-
-  function closeOverlay(el) {
-    if (!el) return;
-    el.classList.remove('open');
-    el.setAttribute('aria-hidden', 'true');
-    if (!doc.querySelector('.modal-overlay.open, .procedures-overlay.open')) doc.body.classList.remove('no-scroll');
-    if (lastFocused && lastFocused.focus) {
-      try { lastFocused.focus({ preventScroll: true }); } catch (e) {}
+    function setPos(clientX){
+      var rect = wrap.getBoundingClientRect();
+      var x = Math.min(Math.max(0, clientX - rect.left), rect.width);
+      var pct = (x / rect.width) * 100;
+      after.style.clipPath = 'inset(0 0 0 ' + pct + '%)';
+      handle.style.left = pct + '%';
     }
-  }
-
-  function openServiceModal(key) {
-    const data = servicesData[key];
-    if (!data || !serviceModal) return;
-    modalTitle.textContent = data.title;
-    modalPrices.innerHTML = data.items.map(it => `<li><span>${it[0]}</span><strong>${it[1]}</strong></li>`).join('');
-    openOverlay(serviceModal);
-  }
-
-  // Event Delegation for Badges and Chips
-  doc.addEventListener('click', e => {
-    const trigger = e.target.closest('.hero-badge[data-service], .procedures-chip[data-service]');
-    if (!trigger) return;
-    const key = trigger.getAttribute('data-service');
-    if (trigger.classList.contains('procedures-chip')) {
-      closeOverlay(proceduresOverlay);
-      setTimeout(() => openServiceModal(key), 120);
-    } else {
-      openServiceModal(key);
-    }
-  });
-
-  // Modal close buttons
-  const modalClose = $('#modalClose');
-  const proceduresBtn = $('#proceduresBtn');
-  const proceduresClose = $('#proceduresClose');
-  if (modalClose) modalClose.addEventListener('click', () => closeOverlay(serviceModal));
-  if (proceduresBtn) proceduresBtn.addEventListener('click', () => openOverlay(proceduresOverlay));
-  if (proceduresClose) proceduresClose.addEventListener('click', () => closeOverlay(proceduresOverlay));
-
-  [serviceModal, proceduresOverlay].forEach(ov => {
-    if (!ov) return;
-    ov.addEventListener('click', e => { if (e.target === ov) closeOverlay(ov); });
-  });
-
-  window.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      setMenu(false);
-      closeOverlay(serviceModal);
-      closeOverlay(proceduresOverlay);
-    }
-  });
-
-  // --- Before/After Slider Logic ---
-  $$('.ba-wrap').forEach(wrap => {
-    const handle = wrap.querySelector('.ba-handle');
-    const after = wrap.querySelector('.ba-after');
-    let active = false;
-
-    const setPos = (clientX) => {
-      const r = wrap.getBoundingClientRect();
-      if (!r.width) return;
-      let p = (clientX - r.left) / r.width;
-      p = Math.max(0, Math.min(1, p));
-      const pct = `${(p * 100).toFixed(2)}%`;
-      if (after) after.style.clipPath = `inset(0 0 0 ${pct})`;
-      if (handle) handle.style.left = pct;
-    };
-
-    const down = e => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      active = true;
-      wrap.classList.add('is-dragging');
-      try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
+    var dragging=false;
+    wrap.addEventListener('pointerdown', function(e){
+      dragging=true; wrap.classList.add('is-dragging');
       setPos(e.clientX);
-    };
-
-    const move = e => { if (active) setPos(e.clientX); };
-    
-    const up = e => {
-      if (!active) return;
-      active = false;
-      wrap.classList.remove('is-dragging');
-      try { wrap.releasePointerCapture(e.pointerId); } catch (err) {}
-    };
-
-    wrap.addEventListener('pointerdown', down);
-    wrap.addEventListener('pointermove', move);
-    wrap.addEventListener('pointerup', up);
-    wrap.addEventListener('pointercancel', up);
-
-    // Fallback for older browsers
-    if (!window.PointerEvent) {
-      wrap.addEventListener('touchstart', e => {
-        active = true; wrap.classList.add('is-dragging'); setPos(e.touches[0].clientX);
-      }, { passive: true });
-      wrap.addEventListener('touchmove', e => {
-        if (active) setPos(e.touches[0].clientX);
-      }, { passive: true });
-      wrap.addEventListener('touchend', () => {
-        active = false; wrap.classList.remove('is-dragging');
-      });
-    }
+      wrap.setPointerCapture && wrap.setPointerCapture(e.pointerId);
+    });
+    wrap.addEventListener('pointermove', function(e){ if(dragging) setPos(e.clientX); });
+    function stop(){ dragging=false; wrap.classList.remove('is-dragging'); }
+    wrap.addEventListener('pointerup', stop);
+    wrap.addEventListener('pointercancel', stop);
+    wrap.addEventListener('pointerleave', stop);
+    // init 50%
+    after.style.clipPath='inset(0 0 0 50%)';
   });
 
-  // --- Cookie Consent & Widgets ---
-  function enableWidgets() {
-    $$('iframe[data-src]').forEach(f => {
-      if (!f.getAttribute('src')) f.setAttribute('src', f.getAttribute('data-src'));
-      f.style.display = '';
+  /* ---------- Sticky CTA ---------- */
+  var stickyCta=document.getElementById('stickyCta');
+  if(stickyCta){
+    window.addEventListener('scroll', function(){
+      stickyCta.classList.toggle('show', window.scrollY>600);
+    }, {passive:true});
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- Lazy video ---------- */
+  var videoFrame=document.querySelector('.hero-video-bg iframe[data-video-src]');
+  if(videoFrame){
+    var src=videoFrame.getAttribute('data-video-src');
+    if('IntersectionObserver' in window){
+      var vio=new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting && src && !videoFrame.src){
+            videoFrame.src=src; vio.unobserve(videoFrame);
+          }
+        });
+      }, {threshold:.05});
+      vio.observe(videoFrame);
+    } else {
+      if(src) videoFrame.src=src;
+    }
+  }
+
+  /* ---------- Cookie banner + widgets ---------- */
+  var COOKIE_KEY='sculptor_cookie_choice_v1';
+  var cookieBanner=document.getElementById('cookieBanner');
+  var cookieAccept=document.getElementById('cookieAccept');
+  var cookieDecline=document.getElementById('cookieDecline');
+
+  function loadWidgets(){
+    document.querySelectorAll('[data-widget-placeholder]').forEach(function(ph){
+      ph.style.display='none';
     });
-    $$('[data-widget-placeholder]').forEach(p => p.style.display = 'none');
+    document.querySelectorAll('.reviews-iframe[data-src]').forEach(function(fr){
+      if(!fr.src){ fr.src=fr.getAttribute('data-src'); }
+      fr.style.display='block';
+    });
   }
 
-  const hideCookie = () => { if (cookieBanner) cookieBanner.classList.remove('show'); };
-  const saveConsent = (v) => { try { localStorage.setItem('sculptor-cookie', v); } catch (e) {} };
-
-  let consent = null;
-  try { consent = localStorage.getItem('sculptor-cookie'); } catch (e) {}
-
-  if (consent === 'all') {
-    enableWidgets();
-  } else if (cookieBanner) {
-    setTimeout(() => cookieBanner.classList.add('show'), 1200);
+  function showCookie(){
+    if(!cookieBanner) return;
+    cookieBanner.classList.add('show');
+  }
+  function hideCookie(){
+    if(!cookieBanner) return;
+    cookieBanner.classList.remove('show');
+  }
+  function saveChoice(v){
+    try{ localStorage.setItem(COOKIE_KEY, v); }catch(e){}
+    hideCookie();
+    if(v==='all') loadWidgets();
   }
 
-  const acceptBtn = $('#cookieAccept');
-  const declineBtn = $('#cookieDecline');
-  
-  if (acceptBtn) acceptBtn.addEventListener('click', () => { saveConsent('all'); hideCookie(); enableWidgets(); });
-  if (declineBtn) declineBtn.addEventListener('click', () => { saveConsent('necessary'); hideCookie(); });
-  
-  $$('[data-load-widgets]').forEach(b => b.addEventListener('click', () => { saveConsent('all'); hideCookie(); enableWidgets(); }));
+  var stored=null;
+  try{ stored=localStorage.getItem(COOKIE_KEY); }catch(e){}
+  if(!stored){ setTimeout(showCookie, 900); }
+  else if(stored==='all'){ loadWidgets(); }
 
-  // --- Hero Video Lazy Load ---
-  const heroFrame = $('iframe[data-video-src]');
-  if (heroFrame && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const loadVideo = () => {
-      if (!heroFrame.getAttribute('src')) heroFrame.setAttribute('src', heroFrame.getAttribute('data-video-src'));
-    };
-    if ('requestIdleCallback' in window) window.requestIdleCallback(loadVideo, { timeout: 2600 });
-    else setTimeout(loadVideo, 1600);
-  }
+  if(cookieAccept) cookieAccept.addEventListener('click', function(){ saveChoice('all'); });
+  if(cookieDecline) cookieDecline.addEventListener('click', function(){ saveChoice('necessary'); });
+
+  document.querySelectorAll('[data-load-widgets]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      try{ localStorage.setItem(COOKIE_KEY,'all'); }catch(e){}
+      hideCookie();
+      loadWidgets();
+    });
+  });
 
 })();
 </script>
