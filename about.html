@@ -243,7 +243,6 @@ body.menu-open header,body.menu-open header.scrolled{z-index:120;background:tran
 .mag-band::after{content:'';position:absolute;inset:0;z-index:1;background:
   linear-gradient(180deg,rgba(10,11,12,.55) 0%,rgba(10,11,12,.7) 55%,rgba(10,11,12,.98) 100%),
   radial-gradient(ellipse at 20% 40%,rgba(184,138,68,.12),transparent 60%)}
-/* ВАЖНО: только vertical padding, чтобы не обнулять горизонтальные отступы .container */
 .mag-band-inner{position:relative;z-index:2;width:100%;padding-top:80px;padding-bottom:80px}
 @media(min-width:900px){.mag-band-inner{padding-top:120px;padding-bottom:120px}}
 .mag-band-kicker{display:inline-flex;align-items:center;gap:14px;font-family:var(--ff-sans);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:36px;font-weight:500}
@@ -254,7 +253,6 @@ body.menu-open header,body.menu-open header.scrolled{z-index:120;background:tran
 .mag-band-caption::before{content:'';width:24px;height:1px;background:var(--accent);flex-shrink:0}
 .mag-band-caption strong{color:var(--accent-deep);font-weight:500}
 
-/* Мобильная адаптация блока-цитаты (без обнуления горизонтальных отступов) */
 @media(max-width:899px){
   .mag-band{min-height:auto}
   .mag-band-inner{padding-top:64px;padding-bottom:64px}
@@ -292,11 +290,12 @@ body.menu-open header,body.menu-open header.scrolled{z-index:120;background:tran
 .mag-spread-text p strong{color:var(--ink);font-weight:500}
 .mag-spread-text .drop-cap::first-letter{font-family:var(--ff-serif);font-size:3.6em;line-height:.82;float:left;padding:8px 14px 0 0;color:var(--accent-deep);font-weight:400}
 
-/* --- Feature (chapter 02 — 2 колонки, фото в 2 раза шире текста) --- */
+/* --- Feature (chapter 02 — 2 колонки, фото слева в 2 раза шире текста) --- */
 .mag-feature{position:relative;padding:80px 0;background:var(--bg);overflow:hidden}
 @media(min-width:900px){.mag-feature{padding:130px 0}}
 .mag-feature-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
-@media(min-width:900px){.mag-feature-grid{grid-template-columns:1fr 2fr;gap:64px}}
+/* Фото слева (2fr), текст справа (1fr) */
+@media(min-width:900px){.mag-feature-grid{grid-template-columns:2fr 1fr;gap:64px}}
 .mag-feature-text h2{font-family:var(--ff-serif);font-size:clamp(28px,4.2vw,46px);line-height:1.06;letter-spacing:-.022em;margin-bottom:24px;font-weight:400;text-wrap:balance;color:var(--ink)}
 .mag-feature-text h2 em{font-style:italic;color:var(--accent-deep)}
 .mag-feature-text p{color:var(--ink-soft);font-size:15px;line-height:1.82;margin-bottom:16px}
@@ -543,20 +542,20 @@ footer .logo{color:var(--ink);margin-bottom:16px;display:block;letter-spacing:.1
   </div>
 </div>
 
-<!-- FEATURE 02 — ПРОФЕССИОНАЛ (2 колонки, фото в 2x ширины текста) -->
+<!-- FEATURE 02 — ПРОФЕССИОНАЛ (фото слева 2fr, текст справа 1fr) -->
 <section class="mag-feature">
   <div class="container">
     <div class="mag-feature-grid">
+      <figure class="mag-feature-photo reveal">
+        <img src="images/s2.webp" alt="Кабинет аппаратного массажа и LPG в студии СКУЛЬПТОР — услуги для тела и лица" loading="lazy" decoding="async">
+        <figcaption><span>Аппаратный массаж</span><span>LPG · лицо</span></figcaption>
+      </figure>
       <div class="mag-feature-text reveal">
         <div class="mag-chapter"><span class="mag-chapter-num">02</span><span class="mag-chapter-label">Профессионал</span></div>
         <h2>Не просто <em>руководитель</em></h2>
         <p>Анна — не просто руководитель. Она настоящий профессионал своего дела, <strong>косметолог</strong>, специалист с огромным опытом и женщина с большой буквы. Человек, который постоянно развивается, совершенствует свои навыки и никогда не останавливается на достигнутом.</p>
         <p>Сегодня Анна — наш ведущий специалист по <strong>аппаратному массажу тела</strong>, в том числе <strong>LPG</strong>, а также по массажным и уходовым техникам для лица. Её знания, опыт и профессиональный подход — та основа, на которой строится доверие наших клиентов.</p>
       </div>
-      <figure class="mag-feature-photo reveal">
-        <img src="images/s2.webp" alt="Кабинет аппаратного массажа и LPG в студии СКУЛЬПТОР — услуги для тела и лица" loading="lazy" decoding="async">
-        <figcaption><span>Аппаратный массаж</span><span>LPG · лицо</span></figcaption>
-      </figure>
     </div>
   </div>
 </section>
