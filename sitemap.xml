@@ -15,6 +15,49 @@
     </image:image>
   </url>
 
+  <!-- О нас -->
+  <url>
+    <loc>https://sculptorspb.ru/about.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://sculptorspb.ru/images/boss.webp</image:loc>
+      <image:title>Анна — основательница студии красоты СКУЛЬПТОР в Рыбацком</image:title>
+      <image:caption>Анна — основательница, косметолог и специалист по LPG-массажу студии «Скульптор»</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://sculptorspb.ru/images/s1.webp</image:loc>
+      <image:title>Кабинет студии СКУЛЬПТОР в Рыбацком</image:title>
+      <image:caption>Кабинет студии красоты СКУЛЬПТОР — зона массажа и ухода в Рыбацком</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://sculptorspb.ru/images/s2.webp</image:loc>
+      <image:title>Кабинет аппаратного массажа и LPG в студии СКУЛЬПТОР</image:title>
+      <image:caption>Кабинет аппаратного массажа и LPG — услуги для тела и лица</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://sculptorspb.ru/images/s3.webp</image:loc>
+      <image:title>Пространство студии СКУЛЬПТОР в Рыбацком</image:title>
+      <image:caption>Пространство и атмосфера студии красоты СКУЛЬПТОР в Рыбацком</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://sculptorspb.ru/images/s4.webp</image:loc>
+      <image:title>Зал студии СКУЛЬПТОР в Рыбацком</image:title>
+      <image:caption>Зал студии красоты СКУЛЬПТОР — парикмахерские услуги и стрижки</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://sculptorspb.ru/images/s5.webp</image:loc>
+      <image:title>Оборудование студии СКУЛЬПТОР — лазерная эпиляция и уход</image:title>
+      <image:caption>Рабочее место и оборудование студии СКУЛЬПТОР в Рыбацком</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://sculptorspb.ru/images/s6.webp</image:loc>
+      <image:title>Пространство и команда студии СКУЛЬПТОР в Рыбацком</image:title>
+      <image:caption>Кабинет и пространство студии красоты и массажа СКУЛЬПТОР</image:caption>
+    </image:image>
+  </url>
+
   <!-- Блог -->
   <url>
     <loc>https://sculptorspb.ru/blog/</loc>
