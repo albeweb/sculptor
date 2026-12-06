@@ -252,8 +252,8 @@ body.menu-open header,body.menu-open header.scrolled{z-index:120;background:tran
 @media(min-width:1024px){.promo-slider-wrap{--slide-h:740px;--tx-adj:100%}.promo-stage{max-width:1280px}}
 .promo-slide{position:absolute;top:50%;left:50%;height:var(--slide-h);width:min(calc(var(--slide-h)*.8),calc(100vw - 40px));overflow:hidden;background:var(--card);border:1px solid var(--line);transform:translate(calc(-50% + var(--tx,0%) + var(--drag,0px)),-50%) scale(var(--s,1));opacity:var(--o,0);z-index:var(--z,1);transition:transform .72s cubic-bezier(.22,1,.36,1),opacity .6s ease,border-color .4s ease;will-change:transform,opacity;pointer-events:none;cursor:pointer}
 .promo-stage.is-dragging .promo-slide{transition:none}
-.promo-slide img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none;transition:transform .8s var(--trans)}
-.promo-slide:hover img{transform:scale(1.08)}
+.promo-slide img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none;transition:transform .8s var(--trans);background:var(--card)}
+.promo-slide:hover img{transform:scale(1.03)}
 .promo-stage.is-dragging .promo-slide img{transition:none}
 .promo-slide::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,11,12,.35) 100%);pointer-events:none}
 .promo-slide.is-active{pointer-events:auto;border-color:var(--silver);box-shadow:0 30px 70px -30px rgba(0,0,0,.85),0 0 80px -30px rgba(184,138,68,.25);z-index:10;cursor:grab}
@@ -993,392 +993,420 @@ footer .logo{color:var(--ink);margin-bottom:16px;display:block;letter-spacing:.1
 </div>
 
 <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Использование cookie">
-  <p><strong>Мы используем cookie</strong>Чтобы сайт работал корректно, а карта и отзывы загружались, мы используем cookie-файлы. Подробнее — в <a href="privacy.html">политике конфиденциальности</a>.</p>
+  <p><strong>Мы используем cookie</strong>Чтобы сайт работал корректно и мы могли улучшать сервис, мы используем файлы cookie. Подробнее — в <a href="privacy.html">Политике конфиденциальности</a>.</p>
   <div class="cookie-actions">
     <button type="button" id="cookieDecline">Только необходимые</button>
-    <button type="button" id="cookieAccept" class="primary">Принять все</button>
+    <button type="button" class="primary" id="cookieAccept">Принять все</button>
   </div>
 </div>
 
 <script>
 (function(){
   'use strict';
+  var doc = document;
+  var $ = function(s, c){ return (c||doc).querySelector(s); };
+  var $$ = function(s, c){ return Array.prototype.slice.call((c||doc).querySelectorAll(s)); };
 
-  /* ---------- Header scroll ---------- */
-  var header=document.getElementById('header');
-  function onScroll(){ if(header) header.classList.toggle('scrolled', window.scrollY>20); }
+  /* ---------- Header scroll + sticky CTA ---------- */
+  var header = $('#header');
+  var sticky = $('#stickyCta');
+  function onScroll(){
+    if(header){ header.classList.toggle('scrolled', window.scrollY > 20); }
+    if(sticky){ sticky.classList.toggle('show', window.scrollY > 600); }
+  }
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
 
-  /* ---------- Burger / mobile menu ---------- */
-  var burger=document.getElementById('burger');
-  var mobileMenu=document.getElementById('mobileMenu');
+  /* ---------- Burger menu ---------- */
+  var burger = $('#burger');
+  var mobileMenu = $('#mobileMenu');
   function closeMenu(){
     if(!mobileMenu) return;
     mobileMenu.classList.remove('open');
-    burger && burger.classList.remove('active');
-    burger && burger.setAttribute('aria-expanded','false');
-    document.body.classList.remove('menu-open');
+    doc.body.classList.remove('menu-open');
+    if(burger){ burger.classList.remove('active'); burger.setAttribute('aria-expanded','false'); }
   }
-  if(burger && mobileMenu){
+  function openMenu(){
+    if(!mobileMenu) return;
+    mobileMenu.classList.add('open');
+    doc.body.classList.add('menu-open');
+    if(burger){ burger.classList.add('active'); burger.setAttribute('aria-expanded','true'); }
+  }
+  if(burger){
     burger.addEventListener('click', function(){
-      var open = mobileMenu.classList.toggle('open');
-      burger.classList.toggle('active', open);
-      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-      document.body.classList.toggle('menu-open', open);
+      if(mobileMenu.classList.contains('open')) closeMenu(); else openMenu();
     });
-    mobileMenu.querySelectorAll('a').forEach(function(a){
-      a.addEventListener('click', closeMenu);
-    });
+  }
+  $$('#mobileMenu a').forEach(function(a){
+    a.addEventListener('click', function(){ closeMenu(); });
+  });
+
+  /* ---------- Reveal on scroll ---------- */
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+    $$('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    $$('.reveal').forEach(function(el){ el.classList.add('in'); });
   }
 
-  /* ---------- Services data for modal ---------- */
-  var SERVICES = {
-    lpg:{title:'LPG массаж и аппаратные методики', prices:[
-      ['LPG тела · 35–40 мин','2 000 ₽'],
-      ['LPG тела · 1 зона · 25 мин','1 300 ₽'],
-      ['LPG лица · 35–40 мин','1 700 ₽'],
-      ['RF-лифтинг лица · 40 мин','2 000 ₽'],
-      ['Массаж + микротоки · 40 мин','2 000 ₽'],
-      ['Массаж ШВЗ · 30 мин','1 700 ₽'],
-      ['Абонемент 5 процедур','8 000 ₽'],
-      ['Абонемент 10 процедур','15 000 ₽']
+  /* ---------- Lazy background images (before/after) ---------- */
+  var bgEls = $$('[data-bg]');
+  if('IntersectionObserver' in window && bgEls.length){
+    var bgIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          var el = e.target;
+          el.style.backgroundImage = 'url("' + el.getAttribute('data-bg') + '")';
+          bgIO.unobserve(el);
+        }
+      });
+    }, {rootMargin: '200px'});
+    bgEls.forEach(function(el){ bgIO.observe(el); });
+  } else {
+    bgEls.forEach(function(el){ el.style.backgroundImage = 'url("' + el.getAttribute('data-bg') + '")'; });
+  }
+
+  /* ---------- Hero video lazy load ---------- */
+  var videoIframe = $('iframe[data-video-src]');
+  if(videoIframe){
+    var loadVideo = function(){ videoIframe.src = videoIframe.getAttribute('data-video-src'); };
+    if('requestIdleCallback' in window){ window.requestIdleCallback(loadVideo); }
+    else { setTimeout(loadVideo, 1500); }
+  }
+
+  /* ---------- Before/After sliders ---------- */
+  $$('.ba-wrap').forEach(function(wrap){
+    var after = $('.ba-after', wrap);
+    var handle = $('.ba-handle', wrap);
+    if(!after || !handle) return;
+    var dragging = false;
+    function setPos(clientX){
+      var rect = wrap.getBoundingClientRect();
+      var pct = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      after.style.clipPath = 'inset(0 0 0 ' + (pct*100) + '%)';
+      handle.style.left = (pct*100) + '%';
+    }
+    wrap.addEventListener('pointerdown', function(e){
+      dragging = true;
+      wrap.classList.add('is-dragging');
+      if(wrap.setPointerCapture){ try{ wrap.setPointerCapture(e.pointerId); }catch(_){} }
+      setPos(e.clientX);
+    });
+    wrap.addEventListener('pointermove', function(e){
+      if(dragging) setPos(e.clientX);
+    });
+    function end(){ dragging = false; wrap.classList.remove('is-dragging'); }
+    wrap.addEventListener('pointerup', end);
+    wrap.addEventListener('pointercancel', end);
+  });
+
+  /* ---------- Promo slider ---------- */
+  (function(){
+    var slider = $('#promoSlider');
+    if(!slider) return;
+    var stage = $('#promoStage');
+    var slides = $$('.promo-slide', stage);
+    var dotsBox = $('#promoDots');
+    var curEl = $('#promoCounterCur');
+    var totalEl = $('#promoCounterTotal');
+    var n = slides.length;
+    if(!n) return;
+    var idx = 0;
+    var pad = function(v){ return String(v).padStart(2,'0'); };
+    if(totalEl) totalEl.textContent = pad(n);
+
+    if(dotsBox){
+      slides.forEach(function(_, i){
+        var b = doc.createElement('button');
+        b.type = 'button';
+        b.className = 'promo-dot';
+        b.setAttribute('aria-label', 'Слайд ' + (i+1));
+        b.addEventListener('click', function(){ go(i); });
+        dotsBox.appendChild(b);
+      });
+    }
+    var dots = dotsBox ? $$('.promo-dot', dotsBox) : [];
+
+    function go(i){
+      idx = ((i % n) + n) % n;
+      slides.forEach(function(s, j){
+        var d = j - idx;
+        if(d > n/2) d -= n;
+        if(d < -n/2) d += n;
+        s.classList.remove('is-active','is-adj','is-far');
+        if(d === 0){
+          s.classList.add('is-active');
+          s.style.setProperty('--tx','0%');
+          s.style.setProperty('--s','1');
+          s.style.setProperty('--o','1');
+          s.style.setProperty('--z','10');
+        } else if(d === -1){
+          s.classList.add('is-adj');
+          s.style.setProperty('--tx','calc(-1 * var(--tx-adj))');
+          s.style.setProperty('--s','var(--scale-adj)');
+          s.style.setProperty('--o','var(--op-adj)');
+          s.style.setProperty('--z','5');
+        } else if(d === 1){
+          s.classList.add('is-adj');
+          s.style.setProperty('--tx','var(--tx-adj)');
+          s.style.setProperty('--s','var(--scale-adj)');
+          s.style.setProperty('--o','var(--op-adj)');
+          s.style.setProperty('--z','5');
+        } else {
+          s.classList.add('is-far');
+          s.style.setProperty('--tx', d < 0 ? 'calc(-1 * var(--tx-far))' : 'var(--tx-far)');
+          s.style.setProperty('--s','var(--scale-far)');
+          s.style.setProperty('--o','0');
+          s.style.setProperty('--z','1');
+        }
+      });
+      dots.forEach(function(d,j){ d.classList.toggle('active', j === idx); });
+      if(curEl) curEl.textContent = pad(idx+1);
+    }
+    go(0);
+
+    var prev = $('.promo-prev', slider);
+    var next = $('.promo-next', slider);
+    if(prev) prev.addEventListener('click', function(){ go(idx-1); });
+    if(next) next.addEventListener('click', function(){ go(idx+1); });
+
+    if(stage){
+      stage.addEventListener('keydown', function(e){
+        if(e.key === 'ArrowLeft'){ go(idx-1); e.preventDefault(); }
+        else if(e.key === 'ArrowRight'){ go(idx+1); e.preventDefault(); }
+      });
+
+      var startX = 0, startY = 0, dragging = false, moved = false;
+      stage.addEventListener('pointerdown', function(e){
+        startX = e.clientX; startY = e.clientY;
+        dragging = true; moved = false;
+        stage.classList.add('is-dragging');
+      });
+      stage.addEventListener('pointermove', function(e){
+        if(!dragging) return;
+        var dx = e.clientX - startX;
+        if(Math.abs(dx) > 10) moved = true;
+        stage.style.setProperty('--drag', dx + 'px');
+      });
+      function endDrag(e){
+        if(!dragging) return;
+        dragging = false;
+        stage.classList.remove('is-dragging');
+        stage.style.setProperty('--drag','0px');
+        var dx = ((e && e.clientX) || 0) - startX;
+        var dy = ((e && e.clientY) || 0) - startY;
+        if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){
+          go(dx < 0 ? idx+1 : idx-1);
+        }
+      }
+      stage.addEventListener('pointerup', endDrag);
+      stage.addEventListener('pointercancel', endDrag);
+
+      slides.forEach(function(s, i){
+        s.addEventListener('click', function(){
+          if(moved) return;
+          if(s.classList.contains('is-adj')) go(i);
+        });
+      });
+    }
+  })();
+
+  /* ---------- Services filters ---------- */
+  $$('.chip[data-filter]').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      $$('.chip[data-filter]').forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var f = chip.getAttribute('data-filter');
+      $$('.service-card').forEach(function(card){
+        var cat = card.getAttribute('data-cat');
+        card.style.display = (f === 'all' || cat === f) ? '' : 'none';
+      });
+    });
+  });
+
+  /* ---------- Modals ---------- */
+  var modalOverlay = $('#serviceModal');
+  var modalTitle = $('#modalTitle');
+  var modalPrices = $('#modalPrices');
+  var modalClose = $('#modalClose');
+  var proceduresOverlay = $('#proceduresOverlay');
+  var proceduresBtn = $('#proceduresBtn');
+  var proceduresClose = $('#proceduresClose');
+
+  var serviceData = {
+    lpg: { title: 'LPG массаж', prices: [
+      ['LPG тела · 35–40 мин', '2 000 ₽'],
+      ['LPG тела · 1 зона · 25 мин', '1 300 ₽'],
+      ['LPG лица · 35–40 мин', '1 700 ₽'],
+      ['Массаж ШВЗ · 30 мин', '1 700 ₽']
     ]},
-    laser:{title:'Лазерная эпиляция', prices:[
-      ['Подмышки','600 ₽'],
-      ['Голени + колени','1 300 ₽'],
-      ['Ноги полностью','2 100 ₽'],
-      ['Руки полностью','1 000–1 200 ₽'],
-      ['Живот','500–1 200 ₽'],
-      ['Спина полностью','1 000–1 500 ₽'],
-      ['Лицо: губа / подбородок','400 ₽'],
-      ['Комбо: подмышки + голени','1 600 ₽']
+    laser: { title: 'Лазерная эпиляция', prices: [
+      ['Подмышки', '600 ₽'],
+      ['Голени + колени', '1 300 ₽'],
+      ['Ноги полностью', '2 100 ₽'],
+      ['Руки полностью', '1 000 ₽'],
+      ['Живот полностью', '1 000 ₽'],
+      ['Спина полностью', '1 000 ₽'],
+      ['Верхняя губа / подбородок', '400 ₽'],
+      ['Всё лицо полностью', '1 200 ₽']
     ]},
-    lashes:{title:'Ламинирование ресниц', prices:[
-      ['Ламинирование','1 500 ₽'],
-      ['Ламинирование + ботокс','1 800 ₽'],
-      ['Ламинирование + окрашивание','1 900 ₽'],
-      ['Комплекс: ламинирование + ботокс + окрашивание','2 200 ₽']
+    lashes: { title: 'Ламинирование ресниц', prices: [
+      ['Ламинирование', '1 500 ₽'],
+      ['Ламинирование + ботокс', '1 800 ₽'],
+      ['Ламинирование + окрашивание', '1 900 ₽'],
+      ['Комплекс: ламинирование + ботокс + окрашивание', '2 200 ₽']
     ]},
-    rf:{title:'RF-лифтинг лица', prices:[
-      ['RF-лифтинг лица · 40 мин','2 000 ₽']
+    rf: { title: 'RF-лифтинг лица', prices: [
+      ['RF-лифтинг лица · 40 мин', '2 000 ₽'],
+      ['Расслабляющий массаж + микротоки · 40 мин', '2 000 ₽']
     ]},
-    care:{title:'Массаж и уход', prices:[
-      ['Расслабляющий массаж + микротоки','2 000 ₽'],
-      ['Массаж ШВЗ · 30 мин','1 700 ₽'],
-      ['LPG лица · 35–40 мин','1 700 ₽']
+    care: { title: 'Массаж и уход', prices: [
+      ['Массаж ШВЗ · 30 мин', '1 700 ₽'],
+      ['LPG лица · 35–40 мин', '1 700 ₽'],
+      ['RF-лифтинг лица · 40 мин', '2 000 ₽'],
+      ['Расслабляющий массаж + микротоки · 40 мин', '2 000 ₽']
     ]},
-    hairWomen:{title:'Женский зал', prices:[
-      ['Стрижка · короткий волос','1 000 ₽'],
-      ['Стрижка · средний волос','1 200–1 500 ₽'],
-      ['Стрижка · длинный волос','2 000–2 500 ₽'],
-      ['Окрашивание корней','1 500–2 500 ₽'],
-      ['Мелирование','2 000–6 000 ₽'],
-      ['Кератин, ботокс','от 3 500 ₽'],
-      ['Наращивание волос','45 ₽ / капсула']
+    hairWomen: { title: 'Женский зал', prices: [
+      ['Стрижка · короткий волос', '1 000 ₽'],
+      ['Стрижка · средний волос', '1 200–1 500 ₽'],
+      ['Стрижка · длинный волос', '2 000–2 500 ₽'],
+      ['Окрашивание корней · короткий', '1 500 ₽'],
+      ['Окрашивание корней · средний', '2 000 ₽'],
+      ['Окрашивание корней · длинный', '2 500 ₽'],
+      ['Мелирование · короткие', '2 000 ₽'],
+      ['Мелирование · средние', '3 000 ₽'],
+      ['Мелирование · длинные', '6 000 ₽'],
+      ['Кератин / ботокс', 'от 3 500 ₽'],
+      ['Биозавивка', 'от 3 000 ₽']
     ]},
-    hairMen:{title:'Мужской зал и дети', prices:[
-      ['Стрижка насадками','500–600 ₽'],
-      ['Модельная стрижка','1 000 ₽'],
-      ['Оформление бороды','1 500 ₽'],
-      ['Детская · 1–6 лет','500 ₽'],
-      ['Детская · 6–12 лет','700 ₽']
+    hairMen: { title: 'Мужской зал', prices: [
+      ['Стрижка насадками', '500–600 ₽'],
+      ['Модельная стрижка', '1 000 ₽'],
+      ['Оформление бороды', '1 500 ₽'],
+      ['Детская стрижка · 1–6 лет', '500 ₽'],
+      ['Детская стрижка · 6–12 лет', '700 ₽']
     ]},
-    hairExtensions:{title:'Наращивание волос', prices:[
-      ['Наращивание волос','45 ₽ / капсула'],
-      ['Укладка после наращивания','от 900 ₽']
+    hairExtensions: { title: 'Наращивание волос', prices: [
+      ['Наращивание · за 1 капсулу', '45 ₽'],
+      ['Укладка · короткие', '1 500 ₽'],
+      ['Укладка · длинные', '2 000 ₽'],
+      ['Локоны', '2 500–3 500 ₽'],
+      ['Кератиновое выпрямление / ботокс', 'от 3 500 ₽']
     ]},
-    combo:{title:'Акции и абонементы', prices:[
-      ['Комбо 1: подмышки + голени','1 600 ₽'],
-      ['Комбо 2: + 2 малые зоны','2 000 ₽'],
-      ['Комбо 3: ноги + подмышки + бикини','3 700 ₽'],
-      ['LPG · 5 процедур','8 000 ₽'],
-      ['LPG · 10 процедур','15 000 ₽']
+    combo: { title: 'Акции и абонементы', prices: [
+      ['Комбо 1: подмышки + голени', '1 600 ₽'],
+      ['Комбо 2: подмышки + голени + 2 малые зоны', '2 000 ₽'],
+      ['Комбо 3: ноги полностью + подмышки + бикини total', '3 700 ₽'],
+      ['LPG · 5 процедур', '8 000 ₽'],
+      ['LPG · 10 процедур', '15 000 ₽']
     ]}
   };
 
-  /* ---------- Modal ---------- */
-  var serviceModal=document.getElementById('serviceModal');
-  var modalTitle=document.getElementById('modalTitle');
-  var modalPrices=document.getElementById('modalPrices');
-  var modalClose=document.getElementById('modalClose');
   function openService(key){
-    var data = SERVICES[key];
-    if(!data || !serviceModal) return;
-    modalTitle.textContent = data.title;
-    modalPrices.innerHTML = data.prices.map(function(p){
-      return '<li><span>'+p[0]+'</span><strong>'+p[1]+'</strong></li>';
-    }).join('');
-    serviceModal.classList.add('open');
-    serviceModal.setAttribute('aria-hidden','false');
-    document.body.classList.add('no-scroll');
+    var data = serviceData[key];
+    if(!data || !modalOverlay) return;
+    if(modalTitle) modalTitle.textContent = data.title;
+    if(modalPrices){
+      modalPrices.innerHTML = '';
+      data.prices.forEach(function(p){
+        var li = doc.createElement('li');
+        var s = doc.createElement('span'); s.textContent = p[0];
+        var st = doc.createElement('strong'); st.textContent = p[1];
+        li.appendChild(s); li.appendChild(st);
+        modalPrices.appendChild(li);
+      });
+    }
+    modalOverlay.classList.add('open');
+    modalOverlay.setAttribute('aria-hidden','false');
+    doc.body.classList.add('no-scroll');
+    closeProcedures();
   }
-  function closeService(){
-    if(!serviceModal) return;
-    serviceModal.classList.remove('open');
-    serviceModal.setAttribute('aria-hidden','true');
-    document.body.classList.remove('no-scroll');
+  function closeModal(){
+    if(!modalOverlay) return;
+    modalOverlay.classList.remove('open');
+    modalOverlay.setAttribute('aria-hidden','true');
+    if(!proceduresOverlay || !proceduresOverlay.classList.contains('open')){
+      doc.body.classList.remove('no-scroll');
+    }
   }
-  if(modalClose) modalClose.addEventListener('click', closeService);
-  if(serviceModal) serviceModal.addEventListener('click', function(e){ if(e.target===serviceModal) closeService(); });
-
-  /* ---------- Procedures overlay ---------- */
-  var proceduresBtn=document.getElementById('proceduresBtn');
-  var proceduresOverlay=document.getElementById('proceduresOverlay');
-  var proceduresClose=document.getElementById('proceduresClose');
   function openProcedures(){
     if(!proceduresOverlay) return;
     proceduresOverlay.classList.add('open');
     proceduresOverlay.setAttribute('aria-hidden','false');
-    document.body.classList.add('no-scroll');
+    doc.body.classList.add('no-scroll');
   }
   function closeProcedures(){
     if(!proceduresOverlay) return;
     proceduresOverlay.classList.remove('open');
     proceduresOverlay.setAttribute('aria-hidden','true');
-    document.body.classList.remove('no-scroll');
+    if(!modalOverlay || !modalOverlay.classList.contains('open')){
+      doc.body.classList.remove('no-scroll');
+    }
   }
+
+  if(modalClose) modalClose.addEventListener('click', closeModal);
+  if(modalOverlay) modalOverlay.addEventListener('click', function(e){ if(e.target === modalOverlay) closeModal(); });
   if(proceduresBtn) proceduresBtn.addEventListener('click', openProcedures);
   if(proceduresClose) proceduresClose.addEventListener('click', closeProcedures);
-  if(proceduresOverlay) proceduresOverlay.addEventListener('click', function(e){ if(e.target===proceduresOverlay) closeProcedures(); });
+  if(proceduresOverlay) proceduresOverlay.addEventListener('click', function(e){ if(e.target === proceduresOverlay) closeProcedures(); });
 
-  document.addEventListener('keydown', function(e){
-    if(e.key==='Escape'){ closeService(); closeProcedures(); closeMenu(); }
+  $$('[data-service]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openService(btn.getAttribute('data-service')); });
   });
 
-  /* service triggers */
-  document.querySelectorAll('[data-service]').forEach(function(el){
-    el.addEventListener('click', function(){
-      var key = el.getAttribute('data-service');
+  doc.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      closeModal();
       closeProcedures();
-      openService(key);
-    });
+      closeMenu();
+    }
   });
 
-  /* ---------- Promo slider ---------- */
-  var stage=document.getElementById('promoStage');
-  var dotsWrap=document.getElementById('promoDots');
-  var counterCur=document.getElementById('promoCounterCur');
-  var counterTotal=document.getElementById('promoCounterTotal');
-  if(stage){
-    var slides = Array.prototype.slice.call(stage.querySelectorAll('.promo-slide'));
-    var total = slides.length;
-    var current = 0;
-    var dots = [];
-    if(counterTotal) counterTotal.textContent = String(total).padStart(2,'0');
-    if(dotsWrap){
-      slides.forEach(function(_,i){
-        var b=document.createElement('button');
-        b.type='button';
-        b.className='promo-dot'+(i===0?' active':'');
-        b.setAttribute('aria-label','Слайд '+(i+1));
-        b.addEventListener('click', function(){ go(i); });
-        dotsWrap.appendChild(b);
-        dots.push(b);
-      });
-    }
-    function mod(n,m){ return ((n%m)+m)%m; }
-    function render(dragPx){
-      slides.forEach(function(slide,i){
-        var offset = i - current;
-        // wrap for circular feel
-        if(offset > total/2) offset -= total;
-        if(offset < -total/2) offset += total;
-        var abs = Math.abs(offset);
-        var s, tx, o, z;
-        slide.classList.remove('is-active','is-adj','is-far');
-        if(abs===0){ s=1; tx=0; o=1; z=10; slide.classList.add('is-active'); }
-        else if(abs===1){ s=.78; tx=(offset>0?1:-1)*96; o=.55; z=5; slide.classList.add('is-adj'); }
-        else { s=.6; tx=(offset>0?1:-1)*200; o=0; z=1; slide.classList.add('is-far'); }
-        slide.style.setProperty('--s', s);
-        slide.style.setProperty('--tx', tx + '%');
-        slide.style.setProperty('--o', o);
-        slide.style.setProperty('--z', z);
-        if(typeof dragPx === 'number' && abs===0){
-          slide.style.setProperty('--drag', dragPx + 'px');
-        } else {
-          slide.style.setProperty('--drag','0px');
-        }
-      });
-      dots.forEach(function(d,i){ d.classList.toggle('active', i===current); });
-      if(counterCur) counterCur.textContent = String(current+1).padStart(2,'0');
-    }
-    function go(i){ current = mod(i,total); render(); }
-    function next(){ go(current+1); }
-    function prev(){ go(current-1); }
-
-    var prevBtn=document.querySelector('.promo-prev');
-    var nextBtn=document.querySelector('.promo-next');
-    if(prevBtn) prevBtn.addEventListener('click', prev);
-    if(nextBtn) nextBtn.addEventListener('click', next);
-
-    stage.addEventListener('keydown', function(e){
-      if(e.key==='ArrowRight'){ e.preventDefault(); next(); }
-      if(e.key==='ArrowLeft'){ e.preventDefault(); prev(); }
-    });
-
-    // drag / swipe
-    var dragging=false, startX=0, dx=0;
-    stage.addEventListener('pointerdown', function(e){
-      dragging=true; startX=e.clientX; dx=0;
-      stage.classList.add('is-dragging');
-      stage.setPointerCapture && stage.setPointerCapture(e.pointerId);
-    });
-    stage.addEventListener('pointermove', function(e){
-      if(!dragging) return;
-      dx = e.clientX - startX;
-      render(dx);
-    });
-    function endDrag(){
-      if(!dragging) return;
-      dragging=false;
-      stage.classList.remove('is-dragging');
-      var threshold = Math.min(120, stage.offsetWidth*0.12);
-      if(dx > threshold) prev();
-      else if(dx < -threshold) next();
-      else render();
-      dx=0;
-    }
-    stage.addEventListener('pointerup', endDrag);
-    stage.addEventListener('pointercancel', endDrag);
-    stage.addEventListener('pointerleave', function(){ if(dragging) endDrag(); });
-
-    render();
+  /* ---------- Cookie banner + Yandex widgets ---------- */
+  var cookieBanner = $('#cookieBanner');
+  var COOKIE_KEY = 'skulptor_cookie_ok';
+  function cookieStored(){
+    try { return !!localStorage.getItem(COOKIE_KEY); } catch(_) { return false; }
   }
-
-  /* ---------- Filters ---------- */
-  var chips = document.querySelectorAll('.filters .chip');
-  var cards = document.querySelectorAll('.services-grid .service-card');
-  chips.forEach(function(chip){
-    chip.addEventListener('click', function(){
-      chips.forEach(function(c){ c.classList.remove('active'); });
-      chip.classList.add('active');
-      var f = chip.getAttribute('data-filter');
-      cards.forEach(function(card){
-        var cat = card.getAttribute('data-cat');
-        card.style.display = (f==='all' || cat===f) ? '' : 'none';
-      });
-    });
-  });
-
-  /* ---------- Before/After sliders ---------- */
-  document.querySelectorAll('.ba-wrap').forEach(function(wrap){
-    var after = wrap.querySelector('.ba-after');
-    var handle = wrap.querySelector('.ba-handle');
-    var beforeEl = wrap.querySelector('.ba-before');
-    if(!after || !handle || !beforeEl) return;
-    // lazily apply backgrounds from data-bg
-    [beforeEl, after].forEach(function(el){
-      var bg = el.getAttribute('data-bg');
-      if(bg) el.style.backgroundImage = 'url("'+bg+'")';
-    });
-    function setPos(clientX){
-      var rect = wrap.getBoundingClientRect();
-      var x = Math.min(Math.max(0, clientX - rect.left), rect.width);
-      var pct = (x / rect.width) * 100;
-      after.style.clipPath = 'inset(0 0 0 ' + pct + '%)';
-      handle.style.left = pct + '%';
-    }
-    var dragging=false;
-    wrap.addEventListener('pointerdown', function(e){
-      dragging=true; wrap.classList.add('is-dragging');
-      setPos(e.clientX);
-      wrap.setPointerCapture && wrap.setPointerCapture(e.pointerId);
-    });
-    wrap.addEventListener('pointermove', function(e){ if(dragging) setPos(e.clientX); });
-    function stop(){ dragging=false; wrap.classList.remove('is-dragging'); }
-    wrap.addEventListener('pointerup', stop);
-    wrap.addEventListener('pointercancel', stop);
-    wrap.addEventListener('pointerleave', stop);
-    // init 50%
-    after.style.clipPath='inset(0 0 0 50%)';
-  });
-
-  /* ---------- Sticky CTA ---------- */
-  var stickyCta=document.getElementById('stickyCta');
-  if(stickyCta){
-    window.addEventListener('scroll', function(){
-      stickyCta.classList.toggle('show', window.scrollY>600);
-    }, {passive:true});
+  function cookieStore(){
+    try { localStorage.setItem(COOKIE_KEY, '1'); } catch(_) {}
   }
-
-  /* ---------- Reveal on scroll ---------- */
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
-      });
-    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
-    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
-  } else {
-    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
-  }
-
-  /* ---------- Lazy video ---------- */
-  var videoFrame=document.querySelector('.hero-video-bg iframe[data-video-src]');
-  if(videoFrame){
-    var src=videoFrame.getAttribute('data-video-src');
-    if('IntersectionObserver' in window){
-      var vio=new IntersectionObserver(function(entries){
-        entries.forEach(function(en){
-          if(en.isIntersecting && src && !videoFrame.src){
-            videoFrame.src=src; vio.unobserve(videoFrame);
-          }
-        });
-      }, {threshold:.05});
-      vio.observe(videoFrame);
-    } else {
-      if(src) videoFrame.src=src;
-    }
-  }
-
-  /* ---------- Cookie banner + widgets ---------- */
-  var COOKIE_KEY='sculptor_cookie_choice_v1';
-  var cookieBanner=document.getElementById('cookieBanner');
-  var cookieAccept=document.getElementById('cookieAccept');
-  var cookieDecline=document.getElementById('cookieDecline');
-
-  function loadWidgets(){
-    document.querySelectorAll('[data-widget-placeholder]').forEach(function(ph){
-      ph.style.display='none';
-    });
-    document.querySelectorAll('.reviews-iframe[data-src]').forEach(function(fr){
-      if(!fr.src){ fr.src=fr.getAttribute('data-src'); }
-      fr.style.display='block';
-    });
-  }
-
   function showCookie(){
-    if(!cookieBanner) return;
+    if(!cookieBanner || cookieStored()) return;
     cookieBanner.classList.add('show');
   }
   function hideCookie(){
     if(!cookieBanner) return;
     cookieBanner.classList.remove('show');
   }
-  function saveChoice(v){
-    try{ localStorage.setItem(COOKIE_KEY, v); }catch(e){}
-    hideCookie();
-    if(v==='all') loadWidgets();
-  }
+  setTimeout(showCookie, 1200);
+  var acceptBtn = $('#cookieAccept');
+  var declineBtn = $('#cookieDecline');
+  if(acceptBtn) acceptBtn.addEventListener('click', function(){ cookieStore(); hideCookie(); });
+  if(declineBtn) declineBtn.addEventListener('click', function(){ cookieStore(); hideCookie(); });
 
-  var stored=null;
-  try{ stored=localStorage.getItem(COOKIE_KEY); }catch(e){}
-  if(!stored){ setTimeout(showCookie, 900); }
-  else if(stored==='all'){ loadWidgets(); }
-
-  if(cookieAccept) cookieAccept.addEventListener('click', function(){ saveChoice('all'); });
-  if(cookieDecline) cookieDecline.addEventListener('click', function(){ saveChoice('necessary'); });
-
-  document.querySelectorAll('[data-load-widgets]').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      try{ localStorage.setItem(COOKIE_KEY,'all'); }catch(e){}
-      hideCookie();
-      loadWidgets();
+  function loadWidgets(){
+    $$('iframe[data-src]').forEach(function(ifr){
+      var src = ifr.getAttribute('data-src');
+      if(src && !ifr.src){ ifr.src = src; }
+      ifr.style.display = 'block';
     });
-  });
+    $$('[data-widget-placeholder]').forEach(function(ph){ ph.style.display = 'none'; });
+    cookieStore();
+    hideCookie();
+  }
+  $$('[data-load-widgets]').forEach(function(b){ b.addEventListener('click', loadWidgets); });
 
+  /* Автозагрузка виджетов, если пользователь уже принял cookie */
+  if(cookieStored()){
+    setTimeout(loadWidgets, 800);
+  }
 })();
 </script>
+
 </body>
 </html>
