@@ -211,6 +211,31 @@ body.menu-open header,body.menu-open header.scrolled{z-index:120;background:tran
 .hero-trust .sep{width:1px;height:16px;background:var(--line)}
 .hero-trust strong{color:var(--ink);font-weight:500}
 @media(min-width:640px){.hero-trust{font-size:13px;gap:18px}.hero-trust .stars svg{width:14px;height:14px}.hero-trust .sep{height:18px}}
+
+/* Виджет Яндекса в хиро */
+.hero-trust-badge{
+  position:relative;overflow:hidden;flex-shrink:0;
+  width:225px;height:75px;border-radius:9px;
+}
+.hero-trust-badge iframe{
+  position:absolute;left:50%;top:50%;
+  width:150px;height:50px;border:0;display:block;
+  transform:translate(-50%,-50%) scale(1.5);
+  transform-origin:center center;
+}
+/* На мобильных — тот же прямоугольник, что и у кнопки: во всю ширину,
+   а по высоте растягиваем настолько, чтобы виджет (150×50, пропорция 3:1)
+   поместился целиком без обрезки текста. aspect-ratio:3/1 = ровно пропорция виджета.
+   Точный масштаб подставляется из JS (scale = ширина_контейнера / 150). */
+@media(max-width:640px){
+  .hero-trust-badge{
+    width:100%;height:auto;aspect-ratio:3/1;border-radius:6px;
+  }
+  .hero-trust-badge iframe{
+    transform:translate(-50%,-50%) scale(2.29);
+  }
+}
+
 @media(max-height:700px) and (max-width:899px){.hero{padding:76px 0 90px}.hero-eyebrow{margin-bottom:14px}.hero h1{margin-bottom:14px}.hero p.lead{margin-bottom:20px}.hero-actions{margin-bottom:22px}.hero-trust{padding-top:16px}}
 @media(max-height:600px) and (max-width:899px){.hero-eyebrow{display:none}.hero-trust .sep,.hero-trust .hide-mobile{display:none}}
 
@@ -571,8 +596,17 @@ footer .logo{color:var(--ink);margin-bottom:16px;display:block;letter-spacing:.1
         <a href="#services" class="btn btn-ghost">Услуги и цены</a>
       </div>
       <div class="hero-trust">
-        <div class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
-        <span><strong>4.9</strong> · 340+ отзывов</span>
+        <div class="hero-trust-badge">
+          <iframe
+            src="https://yandex.ru/sprav/widget/rating-badge/3432676104?type=award&theme=dark"
+            width="150"
+            height="50"
+            frameborder="0"
+            title="Рейтинг студии СКУЛЬПТОР на Яндекс Картах"
+            loading="lazy"
+            style="border:0;display:block">
+          </iframe>
+        </div>
         <span class="sep hide-mobile"></span>
         <span class="hide-mobile">Рыбацкое · Невский район · СПб</span>
       </div>
@@ -992,512 +1026,428 @@ footer .logo{color:var(--ink);margin-bottom:16px;display:block;letter-spacing:.1
   </div>
 </div>
 
-<div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Использование cookie">
-  <p><strong>Мы используем cookie</strong>Файлы cookie помогают сайту работать корректно и делают его удобнее. Продолжая просмотр, вы соглашаетесь с <a href="privacy.html">политикой конфиденциальности</a>.</p>
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Уведомление об использовании cookie">
+  <p><strong>Мы используем cookie</strong>Файлы cookie помогают сайту работать корректно, а также подключать карту и отзывы. Продолжая пользоваться сайтом, вы соглашаетесь с <a href="privacy.html">политикой конфиденциальности</a>.</p>
   <div class="cookie-actions">
-    <button type="button" id="cookieDecline">Только необходимые</button>
-    <button type="button" class="primary" id="cookieAccept">Принять</button>
+    <button type="button" class="primary" data-cookie-accept>Принять</button>
+    <button type="button" data-cookie-decline>Отклонить</button>
   </div>
 </div>
 
 <script>
 (function(){
   'use strict';
+  var doc = document;
 
-  /* ---------- Header scroll ---------- */
-  var header = document.getElementById('header');
+  /* ============ Header scroll + sticky CTA ============ */
+  var header = doc.getElementById('header');
+  var sticky = doc.getElementById('stickyCta');
   function onScroll(){
-    if(!header) return;
-    if(window.pageYOffset > 20) header.classList.add('scrolled');
-    else header.classList.remove('scrolled');
-
-    var sticky = document.getElementById('stickyCta');
-    if(sticky){
-      if(window.pageYOffset > window.innerHeight * 0.85) sticky.classList.add('show');
-      else sticky.classList.remove('show');
-    }
+    var y = window.pageYOffset || doc.documentElement.scrollTop;
+    if(header) header.classList.toggle('scrolled', y > 40);
+    if(sticky) sticky.classList.toggle('show', y > 600);
   }
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
 
-  /* ---------- Mobile menu ---------- */
-  var burger = document.getElementById('burger');
-  var mobileMenu = document.getElementById('mobileMenu');
+  /* ============ Mobile menu ============ */
+  var burger = doc.getElementById('burger');
+  var mobileMenu = doc.getElementById('mobileMenu');
   function closeMenu(){
     if(!mobileMenu) return;
     mobileMenu.classList.remove('open');
-    document.body.classList.remove('menu-open');
     if(burger){ burger.classList.remove('active'); burger.setAttribute('aria-expanded','false'); }
+    doc.body.classList.remove('menu-open');
   }
   if(burger && mobileMenu){
     burger.addEventListener('click', function(){
       var open = mobileMenu.classList.toggle('open');
-      document.body.classList.toggle('menu-open', open);
       burger.classList.toggle('active', open);
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      doc.body.classList.toggle('menu-open', open);
     });
-    mobileMenu.addEventListener('click', function(e){
-      var a = e.target.closest('a');
-      if(a) closeMenu();
-    });
-    document.querySelectorAll('[data-close-menu]').forEach(function(el){
-      el.addEventListener('click', closeMenu);
+    mobileMenu.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', closeMenu);
     });
   }
 
-  /* ---------- Reveal on scroll ---------- */
-  var revealEls = document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window && revealEls.length){
+  /* ============ Reveal on scroll ============ */
+  var reveals = doc.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
       });
     }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
-    revealEls.forEach(function(el){ io.observe(el); });
+    reveals.forEach(function(el){ io.observe(el); });
   } else {
-    revealEls.forEach(function(el){ el.classList.add('in'); });
+    reveals.forEach(function(el){ el.classList.add('in'); });
   }
 
-  /* ---------- Lazy backgrounds for before/after ---------- */
-  document.querySelectorAll('.ba-img[data-bg]').forEach(function(el){
-    var src = el.getAttribute('data-bg');
-    if(src) el.style.backgroundImage = 'url("' + src + '")';
-  });
+  /* ============ Hero video (lazy) ============ */
+  var heroFrame = doc.querySelector('.hero-video-bg iframe');
+  if(heroFrame && heroFrame.dataset.videoSrc){
+    var poster = doc.querySelector('.hero-video-poster');
+    var startVideo = function(){
+      if(heroFrame.src) return;
+      heroFrame.addEventListener('load', function(){ if(poster) poster.style.opacity = '0'; });
+      heroFrame.src = heroFrame.dataset.videoSrc;
+    };
+    if('requestIdleCallback' in window) requestIdleCallback(startVideo, {timeout:1500});
+    else setTimeout(startVideo, 900);
+  }
 
-  /* ---------- Before / After sliders ---------- */
-  document.querySelectorAll('.ba-wrap').forEach(function(wrap){
-    var after = wrap.querySelector('.ba-after');
-    var handle = wrap.querySelector('.ba-handle');
-    if(!after || !handle) return;
-
-    function setPos(clientX){
-      var r = wrap.getBoundingClientRect();
-      var x = (clientX - r.left) / r.width;
-      x = Math.max(0, Math.min(1, x));
-      var pct = x * 100;
-      after.style.clipPath = 'inset(0 0 0 ' + pct + '%)';
-      handle.style.left = pct + '%';
-    }
-    function start(e){
-      e.preventDefault();
-      wrap.classList.add('is-dragging');
-      var x = e.touches ? e.touches[0].clientX : e.clientX;
-      setPos(x);
-    }
-    function move(e){
-      if(!wrap.classList.contains('is-dragging')) return;
-      var x = e.touches ? e.touches[0].clientX : e.clientX;
-      setPos(x);
-    }
-    function end(){ wrap.classList.remove('is-dragging'); }
-
-    wrap.addEventListener('mousedown', start);
-    window.addEventListener('mousemove', move);
-    window.addEventListener('mouseup', end);
-    wrap.addEventListener('touchstart', start, {passive:false});
-    window.addEventListener('touchmove', move, {passive:false});
-    window.addEventListener('touchend', end);
-  });
-
-  /* ---------- Promo slider ---------- */
+  /* ============ Яндекс-бейдж в хиро: масштаб под ширину контейнера ============ */
   (function(){
-    var stage = document.getElementById('promoStage');
-    if(!stage) return;
-    var slides = Array.prototype.slice.call(stage.querySelectorAll('.promo-slide'));
-    var dotsWrap = document.getElementById('promoDots');
-    var curEl = document.getElementById('promoCounterCur');
-    var totEl = document.getElementById('promoCounterTotal');
-    var n = slides.length;
-    if(!n) return;
-    var index = 0;
+    var badge = doc.querySelector('.hero-trust-badge');
+    var frame = badge && badge.querySelector('iframe');
+    if(!badge || !frame) return;
 
-    if(totEl) totEl.textContent = (n < 10 ? '0' : '') + n;
-
-    var dots = [];
-    if(dotsWrap){
-      dotsWrap.innerHTML = '';
-      for(var i = 0; i < n; i++){
-        (function(i){
-          var b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'promo-dot';
-          b.setAttribute('aria-label', 'Слайд ' + (i + 1));
-          b.addEventListener('click', function(){ go(i); });
-          dotsWrap.appendChild(b);
-          dots.push(b);
-        })(i);
+    function updateBadgeScale(){
+      if(window.matchMedia('(max-width:640px)').matches){
+        // Контейнер = ширина кнопки (100% контента), высота = авто по aspect-ratio 3:1.
+        // Бейдж 150×50 масштабируем так, чтобы заполнить всю ширину контейнера —
+        // при этом по высоте он точно совпадёт с контейнером (пропорция 3:1).
+        var w = badge.clientWidth || badge.getBoundingClientRect().width;
+        if(w > 0){
+          var s = w / 150;
+          frame.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+        }
+      } else {
+        // На десктопе масштаб задаётся CSS-правилом (1.5)
+        frame.style.transform = '';
       }
     }
+    updateBadgeScale();
+    window.addEventListener('resize', updateBadgeScale);
+    if(window.ResizeObserver){
+      try { new ResizeObserver(updateBadgeScale).observe(badge); } catch(err){}
+    }
+  })();
+
+  /* ============ Promo slider ============ */
+  (function(){
+    var wrap = doc.getElementById('promoSlider');
+    if(!wrap) return;
+    var stage = doc.getElementById('promoStage');
+    var slides = Array.prototype.slice.call(stage.querySelectorAll('.promo-slide'));
+    var dotsBox = doc.getElementById('promoDots');
+    var curEl = doc.getElementById('promoCounterCur');
+    var totEl = doc.getElementById('promoCounterTotal');
+    var n = slides.length;
+    var cur = 0;
+
+    if(!n) return;
+    if(totEl) totEl.textContent = ('0' + n).slice(-2);
+
+    slides.forEach(function(_, i){
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.className = 'promo-dot';
+      b.setAttribute('aria-label', 'Слайд ' + (i + 1));
+      b.addEventListener('click', function(){ go(i); });
+      dotsBox.appendChild(b);
+    });
+    var dots = Array.prototype.slice.call(dotsBox.children);
 
     function render(){
-      for(var i = 0; i < n; i++){
-        var d = i - index;
+      slides.forEach(function(s, i){
+        var d = i - cur;
         if(d > n / 2) d -= n;
         if(d < -n / 2) d += n;
-
-        var s = slides[i];
-        s.classList.remove('is-active', 'is-adj', 'is-far');
-
-        if(d === 0){
-          s.style.setProperty('--tx', '0%');
-          s.style.setProperty('--s', '1');
-          s.style.setProperty('--o', '1');
-          s.style.setProperty('--z', '10');
-          s.classList.add('is-active');
-        } else if(Math.abs(d) === 1){
-          s.style.setProperty('--tx', (d * 75) + '%');
-          s.style.setProperty('--s', '.8');
-          s.style.setProperty('--o', '.5');
-          s.style.setProperty('--z', '5');
-          s.classList.add('is-adj');
-        } else if(Math.abs(d) === 2){
-          s.style.setProperty('--tx', (d * 160) + '%');
-          s.style.setProperty('--s', '.62');
-          s.style.setProperty('--o', '.18');
-          s.style.setProperty('--z', '2');
-          s.classList.add('is-far');
-        } else {
-          s.style.setProperty('--tx', (d * 200) + '%');
-          s.style.setProperty('--s', '.5');
-          s.style.setProperty('--o', '0');
-          s.style.setProperty('--z', '1');
-        }
-        s.style.setProperty('--drag', '0px');
-      }
-      if(curEl) curEl.textContent = (index < 9 ? '0' : '') + (index + 1);
-      dots.forEach(function(dot, i){
-        dot.classList.toggle('active', i === index);
-        dot.setAttribute('aria-current', i === index ? 'true' : 'false');
+        var a = Math.abs(d), tx, sc, op, z;
+        if(a === 0){ tx = 0; sc = 1; op = 1; z = 10; }
+        else if(a === 1){ tx = d > 0 ? 75 : -75; sc = 0.8; op = 0.5; z = 5; }
+        else { tx = d > 0 ? 160 : -160; sc = 0.62; op = 0; z = 1; }
+        s.style.setProperty('--tx', tx + '%');
+        s.style.setProperty('--s', sc);
+        s.style.setProperty('--o', op);
+        s.style.setProperty('--z', z);
+        s.classList.toggle('is-active', a === 0);
+        s.classList.toggle('is-adj', a === 1);
+        s.classList.toggle('is-far', a > 1);
       });
+      dots.forEach(function(d, i){ d.classList.toggle('active', i === cur); });
+      if(curEl) curEl.textContent = ('0' + (cur + 1)).slice(-2);
     }
-
     function go(i){
-      index = ((i % n) + n) % n;
+      cur = ((i % n) + n) % n;
       render();
     }
-    function next(){ go(index + 1); }
-    function prev(){ go(index - 1); }
 
-    var prevBtn = document.querySelector('.promo-prev');
-    var nextBtn = document.querySelector('.promo-next');
-    if(prevBtn) prevBtn.addEventListener('click', prev);
-    if(nextBtn) nextBtn.addEventListener('click', next);
+    var prevBtn = wrap.querySelector('.promo-prev');
+    var nextBtn = wrap.querySelector('.promo-next');
+    if(prevBtn) prevBtn.addEventListener('click', function(){ go(cur - 1); });
+    if(nextBtn) nextBtn.addEventListener('click', function(){ go(cur + 1); });
 
     stage.addEventListener('keydown', function(e){
-      if(e.key === 'ArrowLeft'){ prev(); e.preventDefault(); }
-      if(e.key === 'ArrowRight'){ next(); e.preventDefault(); }
+      if(e.key === 'ArrowLeft'){ e.preventDefault(); go(cur - 1); }
+      else if(e.key === 'ArrowRight'){ e.preventDefault(); go(cur + 1); }
     });
 
-    /* Drag / swipe */
-    var dragging = false, startX = 0, delta = 0, moved = false;
-    var activeSlide = null;
-
-    function pointerDown(e){
-      var slide = e.target.closest('.promo-slide');
-      if(slide && !slide.classList.contains('is-active') && slide.classList.contains('is-adj')){
-        var idx = parseInt(slide.getAttribute('data-index'), 10);
-        if(!isNaN(idx)){ go(idx); }
-      }
-      dragging = true;
-      moved = false;
-      startX = e.touches ? e.touches[0].clientX : e.clientX;
-      delta = 0;
-      activeSlide = slides[index];
-      stage.classList.add('is-dragging');
-    }
-    function pointerMove(e){
+    var dragging = false, moved = false, startX = 0, dx = 0;
+    stage.addEventListener('pointerdown', function(e){
+      if(e.button !== undefined && e.button !== 0) return;
+      dragging = true; moved = false; startX = e.clientX; dx = 0;
+      try { stage.setPointerCapture(e.pointerId); } catch(err){}
+    });
+    stage.addEventListener('pointermove', function(e){
       if(!dragging) return;
-      var x = e.touches ? e.touches[0].clientX : e.clientX;
-      delta = x - startX;
-      if(Math.abs(delta) > 6) moved = true;
-      if(activeSlide) activeSlide.style.setProperty('--drag', delta + 'px');
-      if(e.touches && Math.abs(delta) > 12) e.preventDefault();
-    }
-    function pointerUp(){
+      dx = e.clientX - startX;
+      if(Math.abs(dx) > 4){ moved = true; stage.classList.add('is-dragging'); }
+      stage.style.setProperty('--drag', dx + 'px');
+    });
+    function endDrag(){
       if(!dragging) return;
       dragging = false;
       stage.classList.remove('is-dragging');
-      var threshold = 60;
-      if(delta > threshold) prev();
-      else if(delta < -threshold) next();
+      stage.style.setProperty('--drag', '0px');
+      var threshold = Math.min(160, stage.clientWidth * 0.12);
+      if(Math.abs(dx) > threshold) go(cur + (dx < 0 ? 1 : -1));
       else render();
-      delta = 0;
-      moved = false;
+      dx = 0;
     }
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
 
-    stage.addEventListener('mousedown', pointerDown);
-    window.addEventListener('mousemove', pointerMove);
-    window.addEventListener('mouseup', pointerUp);
-    stage.addEventListener('touchstart', pointerDown, {passive:true});
-    stage.addEventListener('touchmove', pointerMove, {passive:false});
-    stage.addEventListener('touchend', pointerUp);
-    stage.addEventListener('touchcancel', pointerUp);
+    slides.forEach(function(s, i){
+      s.addEventListener('click', function(){
+        if(moved) return;
+        if(i !== cur) go(i);
+      });
+    });
 
     render();
-
-    /* Autoplay (pause on hover/interaction) */
-    var timer = null;
-    var hovered = false;
-    function startAuto(){
-      if(timer) return;
-      if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      timer = setInterval(function(){ if(!hovered && !dragging) next(); }, 5500);
-    }
-    function stopAuto(){ if(timer){ clearInterval(timer); timer = null; } }
-    stage.addEventListener('mouseenter', function(){ hovered = true; });
-    stage.addEventListener('mouseleave', function(){ hovered = false; });
-    document.addEventListener('visibilitychange', function(){
-      if(document.hidden) stopAuto(); else startAuto();
-    });
-    startAuto();
   })();
 
-  /* ---------- Services filters ---------- */
+  /* ============ Services filter ============ */
   (function(){
-    var chips = document.querySelectorAll('.filters .chip');
-    var cards = document.querySelectorAll('.services-grid .service-card');
-    if(!chips.length || !cards.length) return;
-
+    var chips = doc.querySelectorAll('.filters .chip');
+    var cards = doc.querySelectorAll('.services-grid .service-card');
     chips.forEach(function(chip){
       chip.addEventListener('click', function(){
         chips.forEach(function(c){ c.classList.remove('active'); });
         chip.classList.add('active');
-        var f = chip.getAttribute('data-filter');
+        var f = chip.dataset.filter;
         cards.forEach(function(card){
-          var cat = card.getAttribute('data-cat');
-          var show = (f === 'all' || cat === f);
+          var show = (f === 'all' || card.dataset.cat === f);
           card.style.display = show ? '' : 'none';
         });
       });
     });
   })();
 
-  /* ---------- Service modal ---------- */
+  /* ============ Before / After sliders ============ */
+  doc.querySelectorAll('.ba-wrap').forEach(function(wrap){
+    var before = wrap.querySelector('.ba-before');
+    var after = wrap.querySelector('.ba-after');
+    var handle = wrap.querySelector('.ba-handle');
+    if(before && before.dataset.bg) before.style.backgroundImage = 'url("' + before.dataset.bg + '")';
+    if(after && after.dataset.bg) after.style.backgroundImage = 'url("' + after.dataset.bg + '")';
+
+    var dragging = false;
+    function setPos(clientX){
+      var r = wrap.getBoundingClientRect();
+      var p = ((clientX - r.left) / r.width) * 100;
+      p = Math.max(0, Math.min(100, p));
+      if(after) after.style.clipPath = 'inset(0 0 0 ' + p + '%)';
+      if(handle) handle.style.left = p + '%';
+    }
+    wrap.addEventListener('pointerdown', function(e){
+      dragging = true;
+      wrap.classList.add('is-dragging');
+      try { wrap.setPointerCapture(e.pointerId); } catch(err){}
+      setPos(e.clientX);
+    });
+    wrap.addEventListener('pointermove', function(e){
+      if(dragging) setPos(e.clientX);
+    });
+    function stop(){ dragging = false; wrap.classList.remove('is-dragging'); }
+    wrap.addEventListener('pointerup', stop);
+    wrap.addEventListener('pointercancel', stop);
+  });
+
+  /* ============ Service modal ============ */
   var SERVICES = {
-    lpg:{title:'LPG массаж', items:[
+    lpg: {title:'LPG массаж и аппаратные процедуры', items:[
       ['LPG тела · 35–40 мин','2 000 ₽'],
       ['LPG тела · 1 зона · 25 мин','1 300 ₽'],
       ['LPG лица · 35–40 мин','1 700 ₽'],
-      ['Абонемент 5 процедур','8 000 ₽'],
-      ['Абонемент 10 процедур','15 000 ₽']
-    ]},
-    rf:{title:'RF-лифтинг лица', items:[
       ['RF-лифтинг лица · 40 мин','2 000 ₽'],
-      ['Расслабляющий массаж + микротоки · 40 мин','2 000 ₽']
+      ['Расслабляющий массаж + микротоки','2 000 ₽'],
+      ['Массаж ШВЗ · 30 мин','1 700 ₽']
     ]},
-    laser:{title:'Лазерная эпиляция', items:[
+    laser: {title:'Лазерная эпиляция', items:[
       ['Подмышки','600 ₽'],
       ['Голени + колени','1 300 ₽'],
       ['Ноги полностью','2 100 ₽'],
       ['Руки полностью','1 000 ₽'],
       ['Живот полностью','1 000 ₽'],
       ['Спина полностью','1 000 ₽'],
-      ['Лицо: верхняя губа / подбородок','400 ₽'],
-      ['Всё лицо полностью','1 200 ₽'],
-      ['Комбо 1: подмышки + голени','1 600 ₽'],
-      ['Комбо 3: ноги полностью + подмышки + бикини total','3 700 ₽']
+      ['Лицо полностью','1 200 ₽']
     ]},
-    lashes:{title:'Ламинирование ресниц', items:[
+    lashes: {title:'Ламинирование ресниц', items:[
       ['Ламинирование','1 500 ₽'],
       ['Ламинирование + ботокс','1 800 ₽'],
       ['Ламинирование + окрашивание','1 900 ₽'],
       ['Комплекс: ламинирование + ботокс + окрашивание','2 200 ₽']
     ]},
-    care:{title:'Массаж и уход', items:[
-      ['Массаж ШВЗ · 30 мин','1 700 ₽'],
-      ['Расслабляющий массаж + микротоковая терапия лица · 40 мин','2 000 ₽'],
-      ['Кератиновое выпрямление / ботокс для волос','от 3 500 ₽'],
-      ['Биозавивка','от 3 000 ₽']
+    rf: {title:'RF-лифтинг лица', items:[
+      ['RF-лифтинг лица · 40 мин','2 000 ₽'],
+      ['LPG лица · 35–40 мин','1 700 ₽'],
+      ['Массаж ШВЗ · 30 мин','1 700 ₽']
     ]},
-    hairWomen:{title:'Женский зал', items:[
+    care: {title:'Массаж и уход', items:[
+      ['Массаж ШВЗ · 30 мин','1 700 ₽'],
+      ['Расслабляющий массаж + микротоки','2 000 ₽'],
+      ['Биозавивка','от 3 000 ₽'],
+      ['Кератиновое выпрямление','от 3 500 ₽'],
+      ['Ботокс для волос','от 3 500 ₽']
+    ]},
+    hairWomen: {title:'Женский зал', items:[
       ['Стрижка · короткий волос','1 000 ₽'],
       ['Стрижка · средний волос','1 200–1 500 ₽'],
       ['Стрижка · длинный волос','2 000–2 500 ₽'],
-      ['Ровный срез','1 000 ₽'],
-      ['Чёлка','500 ₽'],
-      ['Окрашивание корней · короткий волос','1 500 ₽'],
-      ['Окрашивание корней · средний волос','2 000 ₽'],
-      ['Окрашивание корней · длинный волос','2 500 ₽'],
-      ['Мелирование · короткие','2 000 ₽'],
-      ['Мелирование · средние','3 000 ₽'],
-      ['Мелирование · длинные','6 000 ₽'],
-      ['Укладка · короткие волосы','1 500 ₽'],
-      ['Укладка · длинные волосы','2 000 ₽'],
+      ['Окрашивание корней','1 500–2 500 ₽'],
+      ['Мелирование','2 000–6 000 ₽'],
+      ['Укладка','1 500–2 000 ₽'],
       ['Локоны','2 500–3 500 ₽']
     ]},
-    hairMen:{title:'Мужской зал', items:[
+    hairMen: {title:'Мужской зал', items:[
       ['Стрижка насадками','500–600 ₽'],
       ['Модельная стрижка','1 000 ₽'],
       ['Оформление бороды','1 500 ₽'],
       ['Детская стрижка · 1–6 лет','500 ₽'],
       ['Детская стрижка · 6–12 лет','700 ₽']
     ]},
-    hairExtensions:{title:'Наращивание волос', items:[
+    hairExtensions: {title:'Наращивание волос', items:[
       ['Наращивание волос · за 1 капсулу','45 ₽'],
-      ['Наращивание волос · комплекс','от 900 ₽']
+      ['Наращивание волос · от','900 ₽']
     ]},
-    combo:{title:'Акции и абонементы', items:[
-      ['Комбо 1: подмышки + голени','1 600 ₽'],
-      ['Комбо 2: подмышки + голени + 2 малые зоны','2 000 ₽'],
-      ['Комбо 3: ноги полностью + подмышки + бикини total','3 700 ₽'],
-      ['Абонемент LPG · 5 процедур','8 000 ₽'],
-      ['Абонемент LPG · 10 процедур','15 000 ₽']
+    combo: {title:'Акции и абонементы', items:[
+      ['Комбо 1 · подмышки + голени','1 600 ₽'],
+      ['Комбо 2 · подмышки + голени + 2 малые зоны','2 000 ₽'],
+      ['Комбо 3 · ноги полностью + подмышки + бикини total','3 700 ₽'],
+      ['LPG · 5 процедур','8 000 ₽'],
+      ['LPG · 10 процедур','15 000 ₽']
     ]}
   };
 
-  var modal = document.getElementById('serviceModal');
-  var modalTitle = document.getElementById('modalTitle');
-  var modalPrices = document.getElementById('modalPrices');
-  var modalClose = document.getElementById('modalClose');
-  var lastFocused = null;
+  var modal = doc.getElementById('serviceModal');
+  var modalTitle = doc.getElementById('modalTitle');
+  var modalPrices = doc.getElementById('modalPrices');
+  var modalClose = doc.getElementById('modalClose');
+  var lastFocus = null;
 
   function openModal(key){
     var data = SERVICES[key];
     if(!data || !modal) return;
-    lastFocused = document.activeElement;
-    modalTitle.textContent = data.title;
-    modalPrices.innerHTML = '';
-    data.items.forEach(function(it){
-      var li = document.createElement('li');
-      var sp = document.createElement('span');
-      sp.textContent = it[0];
-      var st = document.createElement('strong');
-      st.textContent = it[1];
-      li.appendChild(sp);
-      li.appendChild(st);
-      modalPrices.appendChild(li);
-    });
+    if(modalTitle) modalTitle.textContent = data.title;
+    if(modalPrices){
+      modalPrices.innerHTML = '';
+      data.items.forEach(function(it){
+        var li = doc.createElement('li');
+        var s = doc.createElement('span'); s.textContent = it[0];
+        var b = doc.createElement('strong'); b.textContent = it[1];
+        li.appendChild(s); li.appendChild(b);
+        modalPrices.appendChild(li);
+      });
+    }
+    lastFocus = doc.activeElement;
     modal.classList.add('open');
-    modal.setAttribute('aria-hidden','false');
-    document.body.classList.add('no-scroll');
-    setTimeout(function(){ if(modalClose) modalClose.focus(); }, 60);
+    modal.setAttribute('aria-hidden', 'false');
+    doc.body.classList.add('no-scroll');
+    if(modalClose) modalClose.focus();
   }
   function closeModal(){
     if(!modal) return;
     modal.classList.remove('open');
-    modal.setAttribute('aria-hidden','true');
-    document.body.classList.remove('no-scroll');
-    if(lastFocused && lastFocused.focus) lastFocused.focus();
+    modal.setAttribute('aria-hidden', 'true');
+    doc.body.classList.remove('no-scroll');
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
   }
+  if(modalClose) modalClose.addEventListener('click', closeModal);
+  if(modal) modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
 
-  document.querySelectorAll('[data-service]').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var key = btn.getAttribute('data-service');
-      var overlay = document.getElementById('proceduresOverlay');
-      if(overlay && overlay.classList.contains('open')) closeProcedures();
+  doc.querySelectorAll('.hero-badge').forEach(function(b){
+    b.addEventListener('click', function(){ openModal(b.dataset.service); });
+  });
+
+  /* ============ Procedures overlay ============ */
+  var procOverlay = doc.getElementById('proceduresOverlay');
+  var procBtn = doc.getElementById('proceduresBtn');
+  var procClose = doc.getElementById('proceduresClose');
+  function openProc(){
+    if(!procOverlay) return;
+    procOverlay.classList.add('open');
+    procOverlay.setAttribute('aria-hidden', 'false');
+    doc.body.classList.add('no-scroll');
+  }
+  function closeProc(){
+    if(!procOverlay) return;
+    procOverlay.classList.remove('open');
+    procOverlay.setAttribute('aria-hidden', 'true');
+    doc.body.classList.remove('no-scroll');
+  }
+  if(procBtn) procBtn.addEventListener('click', openProc);
+  if(procClose) procClose.addEventListener('click', closeProc);
+  if(procOverlay) procOverlay.addEventListener('click', function(e){ if(e.target === procOverlay) closeProc(); });
+  doc.querySelectorAll('.procedures-chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var key = chip.dataset.service;
+      closeProc();
       openModal(key);
     });
   });
 
-  if(modal){
-    modal.addEventListener('click', function(e){
-      if(e.target === modal) closeModal();
-    });
-  }
-  if(modalClose) modalClose.addEventListener('click', closeModal);
-
-  /* ---------- Procedures overlay ---------- */
-  var proceduresOverlay = document.getElementById('proceduresOverlay');
-  var proceduresBtn = document.getElementById('proceduresBtn');
-  var proceduresClose = document.getElementById('proceduresClose');
-
-  function openProcedures(){
-    if(!proceduresOverlay) return;
-    proceduresOverlay.classList.add('open');
-    proceduresOverlay.setAttribute('aria-hidden','false');
-    document.body.classList.add('no-scroll');
-  }
-  function closeProcedures(){
-    if(!proceduresOverlay) return;
-    proceduresOverlay.classList.remove('open');
-    proceduresOverlay.setAttribute('aria-hidden','true');
-    document.body.classList.remove('no-scroll');
-  }
-  if(proceduresBtn) proceduresBtn.addEventListener('click', openProcedures);
-  if(proceduresClose) proceduresClose.addEventListener('click', closeProcedures);
-  if(proceduresOverlay){
-    proceduresOverlay.addEventListener('click', function(e){
-      if(e.target === proceduresOverlay) closeProcedures();
-    });
-  }
-
-  /* ---------- ESC to close overlays ---------- */
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape'){
-      closeModal();
-      closeProcedures();
-      closeMenu();
-    }
+  doc.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ closeModal(); closeProc(); closeMenu(); }
   });
 
-  /* ---------- Hero video (lazy) ---------- */
-  (function(){
-    var iframe = document.querySelector('.hero-video-bg iframe[data-video-src]');
-    if(!iframe) return;
-    var src = iframe.getAttribute('data-video-src');
-    if(!src) return;
-    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(reduced) return;
-    var connected = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    if(connected && connected.saveData) return;
+  /* ============ Cookie banner + lazy widgets ============ */
+  var banner = doc.getElementById('cookieBanner');
+  var KEY = 'sculptor-cookie-consent';
 
-    function load(){
-      if(!iframe.src) iframe.src = src;
-      var poster = document.querySelector('.hero-video-poster');
-      if(poster){
-        setTimeout(function(){ poster.style.opacity = '0'; }, 900);
-      }
-    }
-    if(document.readyState === 'complete') load();
-    else window.addEventListener('load', load);
-  })();
-
-  /* ---------- Cookie banner + widgets ---------- */
-  (function(){
-    var banner = document.getElementById('cookieBanner');
-    var accept = document.getElementById('cookieAccept');
-    var decline = document.getElementById('cookieDecline');
-    var KEY = 'sculptor_cookie_consent';
-
-    function loadWidgets(){
-      document.querySelectorAll('.reviews-iframe[data-src]').forEach(function(f){
-        if(!f.src) f.src = f.getAttribute('data-src');
-        f.style.display = '';
-      });
-      document.querySelectorAll('[data-widget-placeholder]').forEach(function(p){
-        p.style.display = 'none';
-      });
-    }
-
-    var saved = null;
-    try { saved = localStorage.getItem(KEY); } catch(e){}
-
-    if(saved === '1'){
-      loadWidgets();
-      if(banner) banner.remove();
-    } else if(banner){
-      setTimeout(function(){ banner.classList.add('show'); }, 1400);
-    }
-
-    function decide(value){
-      try { localStorage.setItem(KEY, value); } catch(e){}
-      if(banner){
-        banner.classList.remove('show');
-        setTimeout(function(){ banner.style.display = 'none'; }, 350);
-      }
-      if(value === '1') loadWidgets();
-    }
-
-    if(accept) accept.addEventListener('click', function(){ decide('1'); });
-    if(decline) decline.addEventListener('click', function(){ decide('0'); });
-
-    document.querySelectorAll('[data-load-widgets]').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        loadWidgets();
-        decide('1');
-      });
+  function loadWidgets(){
+    doc.querySelectorAll('[data-widget-placeholder]').forEach(function(ph){
+      ph.style.display = 'none';
     });
-  })();
+    doc.querySelectorAll('iframe[data-src]').forEach(function(f){
+      if(!f.getAttribute('src')) f.setAttribute('src', f.dataset.src);
+      f.style.display = 'block';
+    });
+  }
+
+  var consent = null;
+  try { consent = localStorage.getItem(KEY); } catch(err){}
+
+  if(consent === '1') loadWidgets();
+
+  if(consent !== '1' && consent !== '0' && banner){
+    setTimeout(function(){ banner.classList.add('show'); }, 900);
+  }
+
+  doc.querySelectorAll('[data-load-widgets]').forEach(function(b){
+    b.addEventListener('click', function(){
+      try { localStorage.setItem(KEY, '1'); } catch(err){}
+      if(banner) banner.classList.remove('show');
+      loadWidgets();
+    });
+  });
+
+  if(banner){
+    var acceptBtn = banner.querySelector('[data-cookie-accept]');
+    var declineBtn = banner.querySelector('[data-cookie-decline]');
+    if(acceptBtn) acceptBtn.addEventListener('click', function(){
+      try { localStorage.setItem(KEY, '1'); } catch(err){}
+      banner.classList.remove('show');
+      loadWidgets();
+    });
+    if(declineBtn) declineBtn.addEventListener('click', function(){
+      try { localStorage.setItem(KEY, '0'); } catch(err){}
+      banner.classList.remove('show');
+    });
+  }
 
 })();
 </script>
